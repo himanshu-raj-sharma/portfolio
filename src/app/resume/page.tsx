@@ -7,6 +7,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { siteConfig } from '@content/site';
 import { experiences } from '@/content/experience';
 import { education } from '@/content/education';
+import { formatRange } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Resume',
@@ -59,7 +60,7 @@ export default function ResumePage() {
                     {exp.tag ? ` (${exp.tag})` : ''} · {exp.org}
                   </h3>
                   <span className="mono-caption">
-                    {exp.start} – {exp.end}
+                    {formatRange(exp.start, exp.end)}
                   </span>
                 </div>
                 {exp.location && <p className="mt-1 text-sm text-text-muted">{exp.location}</p>}
@@ -84,7 +85,7 @@ export default function ResumePage() {
                     {ed.specialization ? ` · ${ed.specialization}` : ''}
                   </h3>
                   <span className="mono-caption">
-                    {ed.start} – {ed.end}
+                    {formatRange(ed.start, ed.end)}
                   </span>
                 </div>
                 <p className="mt-1 text-sm text-text-secondary">

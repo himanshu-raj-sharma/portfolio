@@ -24,7 +24,9 @@ export const education: Education[] = [
   {
     degree: 'Diploma · Electronics Engineering',
     school: 'Government Polytechnic College',
-    location: 'Gaya, India',
+    // Hometown — the Diploma was taken in Gaya, Bihar, before the B.Tech
+    // moved to Dehradun.
+    location: 'Gaya, Bihar',
     start: '2019',
     end: '2022',
     notes: ['Foundation in circuits, embedded systems, and signal processing.'],

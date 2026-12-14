@@ -23,8 +23,11 @@ export type Project = {
 
 /**
  * Project seed. Numbers and outcomes that aren't confirmed are marked TODO
- * (see README for the master TODO list). Cover images and screenshots use
- * public/placeholders/* paths so the build succeeds without external assets.
+ * (see README for the master TODO list).
+ *
+ * `cover` and `screenshots` are optional — when omitted, the card and the
+ * case-study page render without imagery. No placeholder assets are shipped;
+ * add real files under `public/` and point `cover` at them when they exist.
  */
 export const projects: Project[] = [
   {
