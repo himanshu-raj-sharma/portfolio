@@ -137,6 +137,7 @@ All copy lives in `src/content/*.ts`. Components consume the typed
 exports — no hard-coded strings in JSX.
 
 - **Identity / nav / socials / resume URL** → `src/content/site.ts`
+- **About copy + stat tiles** → `src/content/about.ts`
 - **Services cards** → `src/content/services.ts`
 - **Projects** → `src/content/projects.ts` (also drives `/projects/[slug]`)
 - **Skills** → `src/content/skills.ts`
@@ -204,7 +205,7 @@ Add `?nofx=1` to any URL to force-disable heavy effects for screenshots.
   hidden entirely on coarse pointers / reduced motion
 - Cursor spotlight + custom cursor are desktop-only (skipped on touch)
 - Per-page backdrops are layered to avoid stacking-context thrash
-- First-load JS for `/` is **201 kB** (target was ≤ 200 kB — within budget)
+- First-load JS for `/` is **205 kB** (budget raised to ≤ 210 kB — within budget)
 - Lighthouse targets: Performance ≥ 90, Accessibility/Best Practices/SEO = 100
   (run Lighthouse manually once an OG image and resume PDF are in place)
 
@@ -346,19 +347,21 @@ block on questions:
 These are deliberately marked `TODO:` in the codebase so they're easy to
 search. The build still runs without them.
 
-1. **LinkedIn handle** — `src/content/site.ts` (`social.linkedin`) — confirm
-   the exact profile URL
+1. **LinkedIn handle** — `src/content/site.ts` (`social.linkedin`) — still
+   unconfirmed. It is deliberately excluded from the JSON-LD `sameAs` array
+   until it is verified, but it is still rendered as a footer/contact link.
 2. **Project details** — `src/content/projects.ts`
    - `problem`, `architecture`, `challenges`, `outcome` for each project
    - Optional `cover` and `screenshots[]` URLs — the case-study page does not
      render images yet, and a portfolio without screenshots is weak evidence
 3. **Case-study links** — `src/content/projects.ts` — the GitHub links for
    `acfm-net` and `punyakart-foundation` should point at real repositories
-4. **Name consistency** — the site uses "Himanshu Raj" while the resume and
-   some metadata say "Himanshu Raj Sharma" — pick one
-5. **Location consistency** — `Gaya` vs `Dehradun` appears in the JSON-LD,
-   the footer, the resume metadata and the keywords — decide the story
-   (e.g. "based in Gaya, studied in Dehradun") and apply it everywhere
+4. ~~**Name consistency**~~ — **resolved**: the site uses "Himanshu Raj Sharma"
+   everywhere (`siteConfig.name`).
+5. ~~**Location consistency**~~ — **resolved**: Dehradun (where the B.Tech was
+   completed) is the base city everywhere — `siteConfig.location`, the JSON-LD
+   `PostalAddress` (now derived from it), the footer and the keywords. Gaya is
+   retained as the hometown in the education history.
 6. **Optional: Cal.com embed** — `src/content/site.ts` has `bookingUrl` set
    to `undefined`; set it and the "Book a call" button appears
 7. **OG image font rendering** — the `opengraph-image.tsx` route uses

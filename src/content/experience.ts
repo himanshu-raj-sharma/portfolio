@@ -14,6 +14,7 @@ export const experiences: Experience[] = [
     role: 'Full Stack Web Developer',
     org: 'Doon Animal Welfare | Shalvika Livings',
     tag: 'freelance',
+    location: 'Dehradun, India · Remote',
     start: 'Aug 2026',
     end: 'Present',
     bullets: [
@@ -25,6 +26,7 @@ export const experiences: Experience[] = [
   {
     role: 'Cloud Computing Intern',
     org: 'SmartED Innovations',
+    location: 'Dehradun, India',
     start: 'Apr 2025',
     end: 'Jul 2025',
     bullets: [

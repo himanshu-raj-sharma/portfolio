@@ -48,6 +48,7 @@ export const metadata: Metadata = {
     'React developer',
     'Node.js developer',
     'NGO website developer',
+    'software engineer Dehradun',
     'Himanshu Raj Sharma',
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],

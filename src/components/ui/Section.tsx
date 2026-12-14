@@ -37,12 +37,24 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
 });
 
 type SectionHeadingProps = {
-  number: string;
+  /**
+   * The oversized section number. Optional — standalone routes (e.g.
+   * `/projects`) are not part of the home page's numbered sequence and would
+   * otherwise show a duplicate or misleading number.
+   */
+  number?: string;
   caption: string;
   title: ReactNode;
   description?: ReactNode;
   align?: 'left' | 'center';
   className?: string;
+  /**
+   * Optional id for the rendered `<h2>`. Sections that need to be labelled
+   * by their heading (`aria-labelledby`) point at this instead of adding a
+   * second, visually-hidden heading — a duplicate `<h2>` would break the
+   * page's heading outline for screen readers.
+   */
+  titleId?: string;
 };
 
 /**
@@ -56,6 +68,7 @@ export function SectionHeading({
   description,
   align = 'left',
   className,
+  titleId,
 }: SectionHeadingProps) {
   return (
     <div
@@ -66,12 +79,16 @@ export function SectionHeading({
       )}
     >
       <div className="flex items-start gap-5">
-        <span className="mono-caption mt-2 inline-flex h-8 min-w-[2.5rem] items-center justify-center rounded-full border border-line px-3 text-[11px]">
-          {number}
-        </span>
+        {number && (
+          <span className="mono-caption mt-2 inline-flex h-8 min-w-[2.5rem] items-center justify-center rounded-full border border-line px-3 text-[11px]">
+            {number}
+          </span>
+        )}
         <div className="flex flex-col">
           <span className="mono-caption">{caption}</span>
-          <h2 className="display text-section-title text-text-primary">{title}</h2>
+          <h2 id={titleId} className="display text-section-title text-text-primary">
+            {title}
+          </h2>
         </div>
       </div>
       {description && (

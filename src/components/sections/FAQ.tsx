@@ -20,6 +20,7 @@ export function FAQ() {
         <SectionHeading
           number="08"
           caption="FAQ"
+          titleId="faq-heading"
           title={
             <>
               Things people
@@ -30,9 +31,6 @@ export function FAQ() {
             </>
           }
         />
-        <h2 id="faq-heading" className="visually-hidden">
-          Frequently asked questions
-        </h2>
 
         <div className="mt-block-y max-w-3xl">
           {faqs.map((f, i) => {

@@ -1,7 +1,5 @@
 'use client';
 
-'use client';
-
 import { ArrowUpRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Section, SectionHeading } from '@/components/ui/Section';

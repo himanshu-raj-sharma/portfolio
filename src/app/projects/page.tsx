@@ -19,7 +19,6 @@ export default function ProjectsIndexPage() {
     <Section>
       <Container size="lg">
         <SectionHeading
-          number="03"
           caption="All work"
           title={
             <>

@@ -8,19 +8,8 @@ import { Section, SectionHeading } from '@/components/ui/Section';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { Reveal } from '@/components/ui/Reveal';
 import { motionTokens, usePrefersReducedMotion } from '@/lib/motion-tokens';
-
-const PARAGRAPH_A =
-  "I'm a B.Tech Computer Science student at DIT University (Cloud Computing & Blockchain) with a prior Diploma in Electronics Engineering — so I move comfortably between low-level signals and cloud-native web apps. I've shipped real products for businesses and NGOs, not just side projects.";
-
-const PARAGRAPH_B =
-  'I work in tight loops: short briefs, weekly demos, and clean handoffs. My stack is mostly Next.js, Node, MongoDB and AWS, but I care more about the right tool for the problem than the framework on my CV.';
-
-const STATS = [
-  { label: 'Production projects', value: '5+', note: 'Web, mobile, embedded' },
-  { label: 'Freelance clients', value: '2', note: 'DAWF · Shalvika' },
-  { label: 'Response time', value: '<24h', note: 'For inquiries' },
-  { label: 'Stack focus', value: 'TS · Node', note: 'Next.js + Mongo' },
-] as const;
+import { clamp } from '@/lib/utils';
+import { aboutParagraphs, aboutStats } from '@content/about';
 
 export function About() {
   const ref = useRef<HTMLElement>(null);
@@ -28,8 +17,11 @@ export function About() {
     target: ref,
     offset: ['start end', 'end start'],
   });
-  // Subtle parallax on the copy column.
-  const y = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  // Subtle parallax on the copy column. The output is clamped so the column
+  // can never drift far enough to collide with the section heading or the
+  // stat row, even if the scroll range overshoots at the section edges.
+  const rawY = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const y = useTransform(rawY, (value) => clamp(value, -40, 40));
   // Scroll-linked transforms ignore MotionConfig's reducedMotion="user",
   // so they have to be switched off explicitly.
   const reduced = usePrefersReducedMotion();
@@ -56,12 +48,12 @@ export function About() {
           <motion.div style={reduced ? undefined : { y }} className="md:col-span-7">
             <Reveal>
               <p className="display-sm text-2xl leading-relaxed text-text-primary md:text-3xl">
-                {wordReveal(PARAGRAPH_A)}
+                {wordReveal(aboutParagraphs.lead)}
               </p>
             </Reveal>
             <Reveal delay={120}>
               <p className="body-text mt-6 text-base text-text-secondary md:text-lg">
-                {PARAGRAPH_B}
+                {aboutParagraphs.body}
               </p>
             </Reveal>
           </motion.div>
@@ -85,7 +77,7 @@ export function About() {
         </div>
 
         <div className="mt-stack-y grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-          {STATS.map((s) => (
+          {aboutStats.map((s) => (
             <Reveal key={s.label}>
               <GlassCard variant="interactive" className="p-5" data-cursor="Read">
                 <p className="mono-caption">{s.label}</p>

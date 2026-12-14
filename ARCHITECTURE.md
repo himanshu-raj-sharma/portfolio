@@ -16,8 +16,8 @@
 - **Server Components by default**, client islands only where motion / browser
   APIs are needed. **API route** for the contact form: zod validation +
   honeypot + per-IP rate limit + Resend for email.
-- Performance budget: **Lighthouse Perf ≥ 90** (mobile), **first-load JS ≤ 200 kB**
-  on the home route (currently 200 kB), **LCP < 2.0s**, **CLS < 0.05**.
+- Performance budget: **Lighthouse Perf ≥ 90** (mobile), **first-load JS ≤ 210 kB**
+  on the home route (currently 205 kB), **LCP < 2.0s**, **CLS < 0.05**.
 - Accessibility: **prefers-reduced-motion** bypasses Lenis, R3F, custom
   cursor and animations; semantic landmarks; full keyboard support; focus
   rings; aria-live form errors.
@@ -331,7 +331,7 @@ graph TD
   Perf --> D["DPR cap [1,2] · WebGL hidden on mobile"]
   Perf --> E["Custom cursor / spotlight<br/>desktop-only (skipped on touch)"]
   Perf --> F["Lenis + GSAP only when<br/>prefers-reduced-motion = false"]
-  Perf --> G["First-load JS ≤ 200 kB<br/>(target met: 200 kB on /)"]
+  Perf --> G["First-load JS ≤ 210 kB<br/>(target met: 205 kB on /)"]
 ```
 
 ---

@@ -6,12 +6,22 @@ export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 
-/** Format a Date as "Mon YYYY" — for education / experience timelines. */
+/**
+ * Format a Date as "Mon YYYY" — for education / experience timelines.
+ *
+ * Uses an en dash with surrounding spaces, matching the typographic style
+ * used across the site.
+ */
 export function formatRange(start: string, end: string | 'Present'): string {
   return `${start} – ${end}`;
 }
 
-/** Clamp helper. */
+/**
+ * Clamp a number into the `[min, max]` range.
+ *
+ * Used to keep scroll-linked parallax offsets inside a sane band so a card
+ * never drifts far enough to collide with the surrounding layout.
+ */
 export const clamp = (n: number, min: number, max: number): number =>
   Math.max(min, Math.min(max, n));
 

@@ -1,6 +1,14 @@
 import { siteConfig } from '@content/site';
 import { faqs } from '@content/faq';
 
+/**
+ * `siteConfig.location` is "Dehradun, India" — schema.org wants the bare
+ * locality in `addressLocality` and the country in `addressCountry`. Deriving
+ * both from the single config value means the structured data can never
+ * disagree with the address shown on the page.
+ */
+const [locality, country = 'IN'] = siteConfig.location.split(',').map((part) => part.trim());
+
 export function JsonLd() {
   const data = {
     '@context': 'https://schema.org',
@@ -12,8 +20,11 @@ export function JsonLd() {
         url: siteConfig.url,
         jobTitle: siteConfig.role,
         description: siteConfig.description,
-        address: { '@type': 'PostalAddress', addressLocality: 'Dehradun', addressCountry: 'IN' },
-        sameAs: [siteConfig.social.github, siteConfig.social.linkedin].filter(Boolean),
+        address: { '@type': 'PostalAddress', addressLocality: locality, addressCountry: country },
+        // Only verified profiles go into `sameAs`. The LinkedIn handle is
+        // unconfirmed, so it is deliberately excluded rather than published
+        // as a wrong identity link.
+        sameAs: [siteConfig.social.github].filter(Boolean),
       },
       {
         '@type': 'WebSite',
