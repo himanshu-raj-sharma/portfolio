@@ -54,6 +54,20 @@ export const siteConfig = {
   bookingUrl: undefined as string | undefined,
 } as const;
 
+/**
+ * Footer masthead lines. The giant display type at the bottom of the page
+ * is scaled to fill the width of the glass card, so the name has to be
+ * split into fixed lines: the first word carries the bright spotlight
+ * block, the rest follows as the quieter second line.
+ *
+ * Derived from `name` so the masthead and the identity can never drift
+ * apart — change the name above and these lines follow.
+ */
+export const footerNameLines = (() => {
+  const [first = '', ...rest] = siteConfig.name.trim().split(/\s+/);
+  return rest.length > 0 ? [first, rest.join(' ')] : [first];
+})();
+
 export const navLinks = [
   { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },

@@ -241,6 +241,23 @@ sequenceDiagram
 **Why global CSS variables?** No `mousemove` listener per card — that's
 O(N) listeners. One global listener, N cards share the state for free.
 
+### 5.4 Fitting display type — why the footer masthead is measured
+
+The giant name in the footer is the one piece of type on the site that has
+to fill an arbitrary measure (the glass card's content width), and its
+length changes whenever the name changes. Sizing it with `vw` units cannot
+work: `vw` knows nothing about how long the string is, and nothing about
+the width of the card — the card is capped at `max-w-[1320px]` while `vw`
+keeps growing with the viewport. A longer name therefore wrapped onto extra
+lines and spilled out of the card.
+
+`src/lib/use-fit-text.ts` measures the real advance width of every line
+marked with `data-fit-line` and solves for the font size that makes the
+widest line span the container exactly. `19cqw` is the CSS fallback (1 /
+5.26em — the width of the longest line in Fraunces 600 at `-0.04em`
+tracking); the runtime measurement corrects it if the name or the display
+face ever changes.
+
 ---
 
 ## 6. Motion system — "where do durations and easings come from?"
@@ -474,6 +491,7 @@ Be honest in the interview — these are the deliberate trade-offs:
 | `src/lib/ratelimit.ts`              | Upstash w/ in-memory fallback token bucket + GC.           |
 | `src/lib/email.ts`                  | Resend client + HTML/text templates, escaped interpolation.|
 | `src/lib/motion-tokens.ts`          | Durations, easings, springs, staggers — single source.      |
+| `src/lib/use-fit-text.ts`           | Measures display type and scales it to fill its container.   |
 | `src/lib/utils.ts`                  | `cn`, `clamp`, `formatRange`, `makeId`, `sleep`.           |
 | `src/components/ui/GlassCard.tsx`   | Layered-glass card primitive (default / elevated / interactive). |
 | `src/components/ui/GlassButton.tsx` | Button or link primitive (primary / secondary / ghost).   |

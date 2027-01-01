@@ -164,6 +164,71 @@ test.describe('Navigation', () => {
   });
 });
 
+test.describe('Footer', () => {
+  test('giant name masthead fits inside the glass card', async ({ page }) => {
+    // Regression guard: the masthead used to size its display type with `vw`
+    // units. `vw` ignores both the length of the name and the width of the
+    // card it has to fit inside, so a longer name wrapped onto extra lines
+    // and spilled out of the glass card. The type is now measured at runtime
+    // and scaled to fill the card exactly — assert it cannot overflow.
+    //
+    // The viewports cover the three ways the old sizing broke: a narrow
+    // phone (the name was far wider than the card), a wide desktop (the
+    // `vw` size kept growing while the card stayed capped) and a laptop.
+    const viewports = [
+      { width: 390, height: 844 },
+      { width: 1280, height: 800 },
+      { width: 1920, height: 1080 },
+    ];
+
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
+      await page.goto('/');
+      await page.evaluate(() => window.sessionStorage.setItem('hrsf:preloader-shown', '1'));
+
+      const result = await page.evaluate(() => {
+        const card = document.querySelector('footer .glass');
+        const wrapper = card?.querySelector('[data-fit-line]')?.parentElement?.parentElement;
+        if (!card || !wrapper) return null;
+
+        const available = wrapper.clientWidth;
+        const range = document.createRange();
+        const widths = Array.from(wrapper.querySelectorAll<HTMLElement>('[data-fit-line]')).map(
+          (line) => {
+            range.selectNodeContents(line);
+            return range.getBoundingClientRect().width;
+          },
+        );
+
+        return {
+          available,
+          widths,
+          cardOverflowX: card.scrollWidth - card.clientWidth,
+        };
+      });
+
+      expect(result, `masthead missing at ${viewport.width}px`).not.toBeNull();
+      expect(result!.widths.length).toBeGreaterThan(0);
+
+      // Every line of the name has to fit the available measure...
+      for (const width of result!.widths) {
+        expect(width, `line overflows at ${viewport.width}px`).toBeLessThanOrEqual(
+          result!.available + 1,
+        );
+      }
+
+      // ...and the card itself must not scroll sideways.
+      expect(result!.cardOverflowX, `card overflows at ${viewport.width}px`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test('masthead shows the full name', async ({ page }) => {
+    await page.goto('/');
+    const heading = page.locator('footer h2').first();
+    await expect(heading).toHaveText(/Himanshu\s+Raj\s+Sharma/);
+  });
+});
+
 test.describe('Projects', () => {
   test('filter buttons work', async ({ page }) => {
     await page.goto('/');
