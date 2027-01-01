@@ -18,7 +18,7 @@ export function FAQ() {
     <Section id="faq" aria-labelledby="faq-heading" density="tight">
       <Container size="lg">
         <SectionHeading
-          number="08"
+          number="09"
           caption="FAQ"
           titleId="faq-heading"
           title={

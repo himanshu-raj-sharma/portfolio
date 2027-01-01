@@ -5,6 +5,7 @@ import {
   Smartphone,
   Server,
   Cloud,
+  BrainCircuit,
 } from 'lucide-react';
 import type { projectTypes } from '@/lib/schemas';
 
@@ -17,6 +18,19 @@ export type ServiceItem = {
 };
 
 export const services: ServiceItem[] = [
+  {
+    id: 'ai-ml',
+    title: 'AI & Data Engineering',
+    description:
+      'LLM features that survive production — schema-validated extraction, semantic search over your own data, and an evaluation trail a human can audit.',
+    deliverables: [
+      'Schema-validated LLM extraction',
+      'pgvector semantic search',
+      'RAG / retrieval pipelines',
+      'Evaluation & guardrails',
+    ],
+    icon: BrainCircuit,
+  },
   {
     id: 'full-stack-web',
     title: 'Full-Stack Web Apps',
@@ -73,7 +87,7 @@ export const services: ServiceItem[] = [
     id: 'cloud-devops',
     title: 'Cloud Deployment & Maintenance',
     description:
-      'AWS / Vercel / Render setup, CI/CD, monitoring, cost tuning, and the occasional firefighting call.',
+      'AWS / Docker / CI-CD setup, monitoring, cost tuning, and the occasional firefighting call.',
     deliverables: [
       'Cloud setup',
       'CI/CD pipeline',

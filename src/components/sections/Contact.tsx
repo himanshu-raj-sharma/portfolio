@@ -7,7 +7,7 @@ export function Contact() {
     <Section id="contact" density="loose">
       <Container size="lg">
         <SectionHeading
-          number="09"
+          number="10"
           caption="Contact"
           title={
             <>

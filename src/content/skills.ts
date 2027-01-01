@@ -6,33 +6,47 @@ export type SkillCategory = {
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: 'Frontend',
-    caption: 'Craft',
+    title: 'Languages & Frameworks',
+    caption: 'Core',
+    items: ['Python', 'TypeScript', 'FastAPI', 'Next.js'],
+  },
+  {
+    title: 'AI / ML & Data',
+    caption: 'Applied',
     items: [
-      'TypeScript',
-      'React',
-      'Next.js (App Router)',
-      'Tailwind CSS',
+      'LLM APIs (Groq, OpenAI)',
+      'Embeddings & pgvector search',
+      'Prompt & output schema validation',
+      'EDA & statistical analysis',
+      'Data cleaning & preprocessing',
+      'Data pipelines',
+      'Data visualization',
     ],
   },
   {
-    title: 'Backend',
-    caption: 'Server',
-    items: ['Node.js', 'Express', 'REST APIs', 'Auth (JWT / OAuth)', 'Serverless functions'],
+    title: 'Data & Storage',
+    caption: 'Durable',
+    items: [
+      'PostgreSQL + pgvector',
+      'Redis',
+      'Supabase',
+      'S3-compatible storage (R2 / MinIO)',
+      'Relational databases (RDBMS)',
+    ],
   },
   {
-    title: 'Databases',
-    caption: 'Data',
-    items: ['MongoDB', 'PostgreSQL', 'Prisma', 'Redis'],
-  },
-  {
-    title: 'Cloud / DevOps',
+    title: 'Cloud, DevOps & CI/CD',
     caption: 'Ship',
-    items: ['AWS (EC2, S3, Lambda)', 'Vercel', 'Render', 'Docker basics', 'GitHub Actions', 'Nginx'],
-  },
-  {
-    title: 'AI / ML',
-    caption: 'Intelligent',
-    items: ['Python', 'scikit-learn', 'OpenAI APIs', 'Prompt engineering', 'Agent workflows'],
+    items: [
+      'Docker Compose',
+      'GitHub Actions',
+      'Nginx',
+      'Let’s Encrypt',
+      'AWS',
+      'Virtual machines',
+      'PaaS',
+      'Serverless computing',
+      'Cloud deployment & security',
+    ],
   },
 ];

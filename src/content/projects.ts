@@ -31,6 +31,42 @@ export type Project = {
  */
 export const projects: Project[] = [
   {
+    slug: 'niyuvia',
+    title: 'Niyuvia',
+    subtitle: 'Multi-tenant AI applicant tracking SaaS — founder',
+    year: '2026',
+    category: 'ai-ml',
+    featured: true,
+    role: 'Founder · full-stack · AI',
+    stack: [
+      'Python',
+      'FastAPI',
+      'Next.js',
+      'TypeScript',
+      'PostgreSQL',
+      'pgvector',
+      'Redis',
+      'Arq',
+      'Docker',
+    ],
+    summary:
+      'A multi-tenant, AI-assisted applicant tracking SaaS designed and built end to end (0 to 1) — organization-scoped isolation, schema-validated LLM resume extraction, and evidence-backed semantic matching that supports a human decision instead of replacing it.',
+    problem:
+      'Recruiters sift through thousands of applications with keyword filters that either drown good candidates or miss good ones entirely. Most ATS tools either ignore AI or let a model make the hiring call. Nothing gave a recruiter a defensible, auditable reason for every shortlist decision.',
+    architecture:
+      'FastAPI + SQLAlchemy backend on PostgreSQL with pgvector, an Arq worker backed by Redis for asynchronous processing, and a Next.js + TypeScript frontend. Every query is organization-scoped. Resume parsing and matching run as background jobs; Google Calendar sync, Stripe subscriptions and reminder scheduling sit on the same queue.',
+    challenges: [
+      'Evidence-backed AI — deterministic per-requirement scoring combined with Jina-embedding pgvector similarity, so every match shows the evidence behind it and the model never advances a candidate on its own.',
+      'Privacy on the way into the model — PII is redacted from resumes before they leave the system for any LLM API, and resume data is encrypted at rest with AES-256-GCM.',
+      'Multi-tenant correctness — organization-scoped authorization on every query, three-role access control, revocable sessions with token-version invalidation, TOTP MFA and fail-closed malware scanning.',
+      'Scale — load-tested at 300,000 applications: N+1 queries removed (job list 49 → 10 statements), database-side funnel aggregation, composite and trigram indexes, bounded pool and statement timeouts.',
+      'Delivery confidence — 644 backend and 150 frontend tests, plus a CI pipeline that runs linting, type checks, real PostgreSQL migrations with schema-drift checks, dependency audits and secret scanning.',
+    ],
+    outcome:
+      'Live as a working SaaS with a complete job-to-hire workflow — job lifecycle, kanban pipeline, interview scheduling, offers, candidate portal and public careers board — backed by 794 automated tests and a CI-guarded deploy pipeline.',
+    links: [],
+  },
+  {
     slug: 'acfm-net',
     title: 'ACFM-Net',
     subtitle: 'Real-Time Fatigue Monitoring — capstone',

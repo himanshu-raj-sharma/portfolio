@@ -18,7 +18,7 @@ const HeroScene = dynamic(() => import('@/components/three/HeroScene'), {
   ssr: false,
 });
 
-const ROLES = ['Full-Stack Developer', 'Cloud Enthusiast', 'Problem Solver'];
+const ROLES = ['Applied AI Engineer', 'AI Product Engineer', 'Backend Developer'];
 
 function SplitHeadline({ text, ready }: { text: string; ready: boolean }) {
   const words = text.split(' ');
@@ -216,12 +216,15 @@ export function Hero() {
             >
               <p className="mono-caption">Currently</p>
               <p className="mt-2 text-sm leading-relaxed text-text-primary">
-                Building <span className="font-semibold">innovative web projects</span> — from full-stack apps to cloud-native solutions.
+                Building <span className="font-semibold">Niyuvia</span> — a multi-tenant AI
+                applicant tracking SaaS, from schema-validated LLM extraction to pgvector semantic
+                matching.
               </p>
               <hr className="my-5 border-line" />
               <p className="mono-caption">Open to</p>
               <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                Freelance web &amp; app projects, NGO partnerships, select full-time roles.
+                AI engineering and full-time roles, select freelance builds, long-term product
+                partnerships.
               </p>
             </motion.aside>
           </div>

@@ -1,13 +1,24 @@
 import { siteConfig } from '@content/site';
 import { faqs } from '@content/faq';
+import { credentialHighlights } from '@content/certifications';
 
 /**
- * `siteConfig.location` is "Dehradun, India" — schema.org wants the bare
+ * `siteConfig.location` is "Noida, India" — schema.org wants the bare
  * locality in `addressLocality` and the country in `addressCountry`. Deriving
  * both from the single config value means the structured data can never
  * disagree with the address shown on the page.
  */
-const [locality, country = 'IN'] = siteConfig.location.split(',').map((part) => part.trim());
+const [locality, countryName = ''] = siteConfig.location.split(',').map((part) => part.trim());
+
+/**
+ * Google expects `addressCountry` as an ISO 3166-1 alpha-2 code ("IN"),
+ * not the country name ("India"). Map the configured name to its code and
+ * fall back to the raw value if the country is ever something new.
+ */
+const ISO_COUNTRY_CODES: Record<string, string> = {
+  india: 'IN',
+};
+const country = ISO_COUNTRY_CODES[countryName.toLowerCase()] ?? countryName ?? 'IN';
 
 export function JsonLd() {
   const data = {
@@ -25,6 +36,23 @@ export function JsonLd() {
         // unconfirmed, so it is deliberately excluded rather than published
         // as a wrong identity link.
         sameAs: [siteConfig.social.github].filter(Boolean),
+        knowsAbout: [
+          'Applied AI engineering',
+          'Large language model APIs',
+          'Semantic search',
+          'Retrieval pipelines',
+          'FastAPI',
+          'Next.js',
+          'PostgreSQL',
+          'Multi-tenant SaaS architecture',
+        ],
+        // Named qualifications and certifications, so the profile can surface
+        // for credential-based searches.
+        hasCredential: credentialHighlights.map((c) => ({
+          '@type': 'EducationalOccupationalCredential',
+          name: c.name,
+          ...(c.year ? { dateCreated: c.year } : {}),
+        })),
       },
       {
         '@type': 'WebSite',
@@ -37,10 +65,16 @@ export function JsonLd() {
       {
         '@type': 'ProfessionalService',
         '@id': `${siteConfig.url}/#service`,
-        name: `${siteConfig.name} — Freelance Web Development`,
+        name: `${siteConfig.name} — AI & Full-Stack Engineering`,
         provider: { '@id': `${siteConfig.url}/#person` },
         areaServed: 'Worldwide',
-        serviceType: ['Web development', 'App development', 'Cloud deployment'],
+        serviceType: [
+          'AI / ML engineering',
+          'Data engineering',
+          'Web development',
+          'App development',
+          'Cloud deployment',
+        ],
       },
       {
         '@type': 'FAQPage',

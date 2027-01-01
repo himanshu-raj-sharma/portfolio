@@ -98,7 +98,7 @@ src/
 │   ├── motion/          # CursorProvider, CustomCursor, SmoothScroll,
 │   │                    # MagneticButton, Preloader
 │   ├── sections/        # Hero, About, Services, Projects, Skills,
-│   │                    # Experience, Education, Process, FAQ,
+│   │                    # Experience, Education, Certifications, Process, FAQ,
 │   │                    # ContactForm, Footer, TechMarquee
 │   ├── seo/             # JsonLd, Analytics
 │   ├── three/           # HeroScene (R3F)
@@ -112,6 +112,8 @@ src/
 │   ├── experience.ts
 │   ├── education.ts
 │   ├── process.ts
+│   ├── about.ts
+│   ├── certifications.ts
 │   └── faq.ts
 ├── lib/
 │   ├── env.ts           # zod-validated env
@@ -138,6 +140,7 @@ exports — no hard-coded strings in JSX.
 
 - **Identity / nav / socials / resume URL** → `src/content/site.ts`
 - **About copy + stat tiles** → `src/content/about.ts`
+- **Certifications & qualifications** → `src/content/certifications.ts` (also drives JSON-LD `hasCredential`)
 - **Services cards** → `src/content/services.ts`
 - **Projects** → `src/content/projects.ts` (also drives `/projects/[slug]`)
 - **Skills** → `src/content/skills.ts`
@@ -205,7 +208,7 @@ Add `?nofx=1` to any URL to force-disable heavy effects for screenshots.
   hidden entirely on coarse pointers / reduced motion
 - Cursor spotlight + custom cursor are desktop-only (skipped on touch)
 - Per-page backdrops are layered to avoid stacking-context thrash
-- First-load JS for `/` is **205 kB** (budget raised to ≤ 210 kB — within budget)
+- First-load JS for `/` is **207 kB** (budget raised to ≤ 210 kB — within budget)
 - Lighthouse targets: Performance ≥ 90, Accessibility/Best Practices/SEO = 100
   (run Lighthouse manually once an OG image and resume PDF are in place)
 
@@ -351,17 +354,20 @@ search. The build still runs without them.
    unconfirmed. It is deliberately excluded from the JSON-LD `sameAs` array
    until it is verified, but it is still rendered as a footer/contact link.
 2. **Project details** — `src/content/projects.ts`
-   - `problem`, `architecture`, `challenges`, `outcome` for each project
+   - ~~`problem`, `architecture`, `challenges`, `outcome`~~ — **resolved** for
+     all three projects, including the new Niyuvia case study
    - Optional `cover` and `screenshots[]` URLs — the case-study page does not
      render images yet, and a portfolio without screenshots is weak evidence
 3. **Case-study links** — `src/content/projects.ts` — the GitHub links for
-   `acfm-net` and `punyakart-foundation` should point at real repositories
+   `acfm-net` and `punyakart-foundation` should point at real repositories.
+   Niyuvia has no public link yet; add its repo or live URL when there is one.
 4. ~~**Name consistency**~~ — **resolved**: the site uses "Himanshu Raj Sharma"
    everywhere (`siteConfig.name`).
-5. ~~**Location consistency**~~ — **resolved**: Dehradun (where the B.Tech was
-   completed) is the base city everywhere — `siteConfig.location`, the JSON-LD
-   `PostalAddress` (now derived from it), the footer and the keywords. Gaya is
-   retained as the hometown in the education history.
+5. ~~**Location consistency**~~ — **resolved**: Noida is the base city (current
+   home base) — `siteConfig.location`, the JSON-LD `PostalAddress` (derived from
+   it), the footer and the keywords. Dehradun appears where it belongs (the
+   B.Tech at DIT University, and Niyuvia) and Gaya is the hometown in the
+   education history.
 6. **Optional: Cal.com embed** — `src/content/site.ts` has `bookingUrl` set
    to `undefined`; set it and the "Book a call" button appears
 7. **OG image font rendering** — the `opengraph-image.tsx` route uses

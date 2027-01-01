@@ -42,7 +42,7 @@ export type GlassLinkButtonProps = SharedProps &
  */
 export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(
   function GlassButton(
-    { variant = 'primary', size = 'md', className, children, ...rest },
+    { variant = 'primary', size = 'md', className, children, as: _as, ...rest },
     ref,
   ) {
     return (
@@ -72,6 +72,12 @@ export function GlassLinkButton({
   href,
   target,
   rel,
+  // `as` is only a TypeScript discriminator here ("this is the anchor variant"),
+  // but `as` is a RESERVED prop name in React land: Next.js's `<Link>` reads
+  // `as` as "render this URL instead" and puts it in the anchor's `href`.
+  // Forwarding `as="a"` therefore turned every CTA into `href="a"` — a dead
+  // link to a 404 page. It must be consumed here and never reach `<Link>`.
+  as: _as,
   ...rest
 }: GlassLinkButtonProps) {
   const isExternal = /^https?:\/\//.test(href);

@@ -89,6 +89,32 @@ test.describe('Contact form', () => {
 });
 
 test.describe('Navigation', () => {
+  test('primary CTA buttons point at real targets', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => window.sessionStorage.setItem('hrsf:preloader-shown', '1'));
+
+    // Regression guard: `GlassLinkButton` takes an `as="a"` prop, which is a
+    // reserved name in React land — Next.js's `<Link>` reads `as` as "render
+    // this URL instead" and puts it in the anchor's `href`. Forwarding it
+    // turned every CTA into `href="a"`, i.e. a dead link to the 404 page.
+    // The CTA buttons are the site's main conversion path, so their targets
+    // are asserted explicitly rather than left to a click-through test.
+    const expected = [
+      { label: 'Hire me', href: '#contact' },
+      { label: 'View work', href: '#projects' },
+      { label: 'Resume', href: '/resume.pdf' },
+    ];
+
+    for (const { label, href } of expected) {
+      const link = page.locator(`a:has-text("${label}")`).first();
+      await expect(link).toHaveAttribute('href', href);
+    }
+
+    // Nothing on the page should point at the literal "a" placeholder.
+    const placeholderLinks = page.locator('a[href="a"]');
+    await expect(placeholderLinks).toHaveCount(0);
+  });
+
   test('anchor links scroll to sections', async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => window.sessionStorage.setItem('hrsf:preloader-shown', '1'));
@@ -113,8 +139,13 @@ test.describe('Navigation', () => {
     await page.locator('button[aria-label="Open menu"]').click();
     await expect(page.locator('#mobile-menu')).toBeVisible();
 
-    // Click a link in mobile menu
-    await page.locator('#mobile-menu a[href="#contact"]').click();
+    // Click the "Hire me" CTA in the mobile menu. The menu holds two
+    // `#contact` links (the "Contact" nav item and the CTA button), so the
+    // link is addressed by its accessible name rather than by href alone.
+    await page
+      .locator('#mobile-menu')
+      .getByRole('link', { name: 'Hire me' })
+      .click();
     await expect(page.locator('#mobile-menu')).toBeHidden();
   });
 

@@ -9,7 +9,7 @@ export function Process() {
     <Section id="process">
       <Container size="lg">
         <SectionHeading
-          number="07"
+          number="08"
           caption="Process"
           title={
             <>

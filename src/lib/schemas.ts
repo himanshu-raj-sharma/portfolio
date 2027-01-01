@@ -5,6 +5,7 @@ import { z } from 'zod';
  * in the contact form's select. Keep this enum and the contact schema in sync.
  */
 export const projectTypes = [
+  'ai-ml',
   'full-stack-web',
   'ecommerce',
   'mobile-app',
@@ -112,6 +113,7 @@ export function createContactSchemaWithHoneypot<H extends string>(honeypotFieldN
 }
 
 export const projectTypeLabels: Record<(typeof projectTypes)[number], string> = {
+  'ai-ml': 'AI / ML & data engineering',
   'full-stack-web': 'Full-stack web app',
   ecommerce: 'E-commerce site',
   'mobile-app': 'Mobile / cross-platform app',

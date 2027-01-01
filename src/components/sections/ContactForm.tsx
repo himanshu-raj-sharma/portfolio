@@ -95,9 +95,20 @@ export function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-      if (!res.ok) {
-        const body = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(body.error ?? 'Something went wrong.');
+      const body = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        info?: string;
+        reason?: string;
+      };
+      // `res.ok` is true for any 2xx, and the API deliberately answers 202
+      // when email is not configured. Treating that as a success told the
+      // visitor "Got it — thank you" while the inquiry was only written to
+      // the server log and never reached the inbox. A lead-gen form that
+      // silently drops leads is worse than an honest error, so the payload
+      // is inspected as well as the status code.
+      if (!res.ok || body.ok === false) {
+        throw new Error(body.error ?? body.info ?? 'Something went wrong.');
       }
       setStatus('success');
       reset();

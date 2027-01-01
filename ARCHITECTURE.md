@@ -17,7 +17,7 @@
   APIs are needed. **API route** for the contact form: zod validation +
   honeypot + per-IP rate limit + Resend for email.
 - Performance budget: **Lighthouse Perf ≥ 90** (mobile), **first-load JS ≤ 210 kB**
-  on the home route (currently 205 kB), **LCP < 2.0s**, **CLS < 0.05**.
+  on the home route (currently 207 kB), **LCP < 2.0s**, **CLS < 0.05**.
 - Accessibility: **prefers-reduced-motion** bypasses Lenis, R3F, custom
   cursor and animations; semantic landmarks; full keyboard support; focus
   rings; aria-live form errors.
@@ -84,7 +84,7 @@ graph TD
   src["src/"]
   src --> app["app/<br/>routes · layout · sitemap · robots · opengraph-image"]
   src --> comp["components/<br/>ui · sections · layout · motion · three · seo"]
-  src --> content["content/<br/>typed site data (projects, skills, FAQ, …)"]
+  src --> content["content/<br/>typed site data (projects, skills, FAQ,<br/>certifications, about, …)"]
   src --> lib["lib/<br/>env · schemas · ratelimit · email · motion-tokens · utils"]
   src --> hooks["hooks/"]
   src --> styles["styles/<br/>globals.css — design tokens"]
@@ -97,7 +97,7 @@ graph TD
   app --> layout["layout.tsx · page.tsx"]
 
   comp --> ui["ui/<br/>GlassCard · GlassButton ·<br/>Container · Section · Badge · Reveal"]
-  comp --> sections["sections/<br/>Hero · About · Services ·<br/>Projects · Skills · Experience ·<br/>Education · Process · FAQ · Contact · Footer"]
+  comp --> sections["sections/<br/>Hero · About · Services ·<br/>Projects · Skills · Experience ·<br/>Education · Certifications · Process ·<br/>FAQ · Contact · Footer"]
   comp --> motion["motion/<br/>CursorProvider · CursorHoverBinder ·<br/>CustomCursor · SmoothScroll · MagneticButton · Preloader"]
   comp --> three["three/<br/>HeroScene.tsx (R3F)"]
   comp --> layoutC["layout/<br/>Shell · Navbar · ThemeProvider"]
@@ -331,7 +331,7 @@ graph TD
   Perf --> D["DPR cap [1,2] · WebGL hidden on mobile"]
   Perf --> E["Custom cursor / spotlight<br/>desktop-only (skipped on touch)"]
   Perf --> F["Lenis + GSAP only when<br/>prefers-reduced-motion = false"]
-  Perf --> G["First-load JS ≤ 210 kB<br/>(target met: 205 kB on /)"]
+  Perf --> G["First-load JS ≤ 210 kB<br/>(target met: 207 kB on /)"]
 ```
 
 ---
@@ -467,6 +467,9 @@ Be honest in the interview — these are the deliberate trade-offs:
 | `src/app/opengraph-image.tsx`       | Edge-rendered 1200×630 OG card.                            |
 | `src/app/api/contact/route.ts`      | POST handler: rate-limit → honeypot → zod → Resend.        |
 | `src/lib/env.ts`                     | zod-validated env, server vs client split.                 |
+| `src/content/certifications.ts`     | Certification groups + STET qualification, JSON-LD creds.  |
+| `src/content/about.ts`               | About paragraphs + stat tiles.                              |
+| `src/components/sections/Certifications.tsx` | Credentials section (07) on the home page.           |
 | `src/lib/schemas.ts`                | Shared `contactSchema`, enums, labels.                     |
 | `src/lib/ratelimit.ts`              | Upstash w/ in-memory fallback token bucket + GC.           |
 | `src/lib/email.ts`                  | Resend client + HTML/text templates, escaped interpolation.|

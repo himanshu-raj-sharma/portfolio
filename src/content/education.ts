@@ -10,25 +10,25 @@ export type Education = {
 
 export const education: Education[] = [
   {
-    degree: 'B.Tech · Computer Science & Engineering',
+    degree: 'Bachelor of Technology · Computer Science Engineering',
     school: 'DIT University',
-    location: 'Dehradun, India',
+    location: 'Dehradun, Uttarakhand, India',
     specialization: 'Cloud Computing & Blockchain',
-    start: '2023',
-    end: '2026',
+    start: 'Aug 2023',
+    end: 'May 2026',
     notes: [
-      'Specializing in back-end and full-stack development.',
+      'Specializing in back-end, data engineering and full-stack development.',
       'Capstone: ACFM-Net — see projects.',
     ],
   },
   {
     degree: 'Diploma · Electronics Engineering',
-    school: 'Government Polytechnic College',
+    school: 'Government Polytechnic Gaya',
     // Hometown — the Diploma was taken in Gaya, Bihar, before the B.Tech
     // moved to Dehradun.
-    location: 'Gaya, Bihar',
-    start: '2019',
-    end: '2022',
+    location: 'Gaya, Bihar, India',
+    start: 'Aug 2019',
+    end: 'Jul 2022',
     notes: ['Foundation in circuits, embedded systems, and signal processing.'],
   },
 ];

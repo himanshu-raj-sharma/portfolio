@@ -11,18 +11,19 @@ export const siteConfig = {
   name: 'Himanshu Raj Sharma',
   shortName: 'Himanshu',
   initials: 'HR',
-  role: 'Software Engineer',
+  role: 'Applied AI Engineer',
   tagline:
-    'I build fast, scalable websites and apps for businesses — clean code, calm interfaces, ships on time.',
+    'I build AI-assisted products end to end — multi-tenant SaaS, LLM pipelines and the backend that keeps them honest.',
   description:
-    'Portfolio of Himanshu Raj Sharma — early-career full-stack developer (Next.js, React, Node, MongoDB, cloud) building freelance websites, apps, and tools for businesses and NGOs.',
+    'Portfolio of Himanshu Raj Sharma — Applied AI Engineer and founder of Niyuvia, building multi-tenant AI products with Python, FastAPI, Next.js, PostgreSQL and pgvector.',
   /**
-   * Base city. Dehradun is where the B.Tech was completed (DIT University);
-   * Gaya is the hometown and where the earlier Diploma was taken. The base
-   * city is what the site, the SEO metadata and the JSON-LD `PostalAddress`
-   * all report — keep them sourced from here so they can never drift apart.
+   * Base city. Noida is the current base (and where I work from); Dehradun
+   * is where the B.Tech was completed and where Niyuvia is built; Gaya is
+   * the hometown and where the earlier Diploma was taken. The base city is
+   * what the site, the SEO metadata and the JSON-LD `PostalAddress` all
+   * report — keep them sourced from here so they can never drift apart.
    */
-  location: 'Dehradun, India',
+  location: 'Noida, India',
   hometown: 'Gaya, Bihar',
   email: 'rajhimanshu5522@gmail.com',
   phone: '+91-8529762940',
@@ -40,7 +41,7 @@ export const siteConfig = {
   },
   availability: {
     status: 'available' as 'available' | 'limited' | 'unavailable',
-    label: 'Open to freelance and full-time roles',
+    label: 'Open to AI engineering and full-time roles',
   },
   resumeUrl: '/resume.pdf',
   /**

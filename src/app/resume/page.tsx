@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, Download } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, Download } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { siteConfig } from '@content/site';
 import { experiences } from '@/content/experience';
 import { education } from '@/content/education';
+import {
+  certificationGroups,
+  professionalQualification,
+} from '@content/certifications';
 import { formatRange } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -94,6 +98,38 @@ export default function ResumePage() {
               </li>
             ))}
           </ul>
+        </GlassCard>
+
+        <GlassCard className="mt-5 p-7" spotlight>
+          <p className="mono-caption">Professional Qualification</p>
+          <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="display text-lg text-text-primary">
+              {professionalQualification.label}
+            </h3>
+            <span className="mono-caption">{professionalQualification.year}</span>
+          </div>
+          <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-[color-mix(in_oklch,var(--accent-1)_45%,transparent)] bg-[color-mix(in_oklch,var(--accent-1)_12%,transparent)] px-3 py-1 text-xs text-text-primary">
+            <BadgeCheck size={12} /> {professionalQualification.status}
+          </p>
+        </GlassCard>
+
+        <GlassCard className="mt-5 p-7" spotlight>
+          <p className="mono-caption">Certifications</p>
+          <div className="mt-4 space-y-6">
+            {certificationGroups.map((group) => (
+              <div key={group.issuer}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="display text-lg text-text-primary">{group.issuer}</h3>
+                  <span className="mono-caption">{group.caption}</span>
+                </div>
+                <ul className="mt-2 space-y-1.5 text-sm text-text-secondary">
+                  {group.items.map((item) => (
+                    <li key={item}>— {item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </GlassCard>
 
         <p className="mt-10 text-xs text-text-muted">

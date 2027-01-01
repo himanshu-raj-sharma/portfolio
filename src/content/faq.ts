@@ -14,7 +14,12 @@ export const faqs: FAQItem[] = [
   {
     question: 'Which tech stack do you prefer?',
     answer:
-      'Next.js + TypeScript + Tailwind on the front, Node.js or Python on the back, MongoDB or Postgres for data, Vercel/Render/AWS to host. I will push back if a different choice fits the problem better.',
+      'Python and FastAPI on the back, Next.js and TypeScript on the front, PostgreSQL with pgvector for data, Docker and GitHub Actions to ship it. I will push back if a different choice fits the problem better.',
+  },
+  {
+    question: 'How do you keep AI features honest in production?',
+    answer:
+      'Every AI output is schema-validated before it is stored, PII is redacted before anything leaves your infrastructure, and matches are scored against explicit evidence rather than a model’s opinion. The AI surfaces a recommendation — a human still makes the decision.',
   },
   {
     question: 'How many revisions are included?',
