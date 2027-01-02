@@ -14,18 +14,15 @@ export function Services() {
     <Section id="services" density="tight">
       <Container size="lg">
         <SectionHeading
-          number="02"
           caption="Services"
           title={
             <>
-              What I can build for
+              Three service areas
               <br />
-              <span className="bg-[linear-gradient(120deg,var(--accent-2),var(--accent-1))] bg-clip-text text-transparent">
-                you.
-              </span>
+              <span className="text-text-secondary">Engineering only</span>
             </>
           }
-          description="Fixed scope, weekly demos, written estimate before kickoff. Pick a service to pre-fill the contact form."
+          description="Fixed scope with a written estimate before kickoff. Weekly demos during the build. Select a service to pre-fill the contact form."
         />
 
         <div className="mt-block-y grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -40,10 +37,9 @@ export function Services() {
                   data-cursor="Open"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="glass inline-flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-500 ease-primary group-hover:scale-110 group-hover:border-[color-mix(in_oklch,var(--accent-1)_45%,var(--glass-border))]">
-                      <Icon size={20} strokeWidth={1.6} />
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-bg-elevated text-text-secondary">
+                      <Icon size={18} strokeWidth={1.5} />
                     </span>
-                    <span className="mono-caption">0{i + 1}</span>
                   </div>
 
                   <h3 className="display-sm mt-6 text-2xl text-text-primary">{s.title}</h3>

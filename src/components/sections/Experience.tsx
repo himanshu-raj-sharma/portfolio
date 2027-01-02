@@ -10,15 +10,12 @@ export function Experience() {
     <Section id="experience">
       <Container size="lg">
         <SectionHeading
-          number="05"
           caption="Experience"
           title={
             <>
-              Where I&apos;ve
+              Work history
               <br />
-              <span className="bg-[linear-gradient(120deg,var(--accent-2),var(--accent-1))] bg-clip-text text-transparent">
-                been useful.
-              </span>
+              <span className="text-text-secondary">Roles since 2025</span>
             </>
           }
         />
@@ -29,12 +26,12 @@ export function Experience() {
             // <div>, so it goes *inside* the list item, not around it.
             <li key={exp.role + exp.org} className="relative">
               <Reveal delay={i * 80}>
-                <span className="absolute -left-[34px] top-2 inline-block h-2.5 w-2.5 rounded-full bg-[linear-gradient(135deg,var(--accent-1),var(--accent-2))] shadow-[0_0_0_4px_color-mix(in_oklch,var(--accent-1)_15%,transparent)]" />
+                <span className="absolute -left-[34px] top-2 inline-block h-2.5 w-2.5 rounded-full border border-line bg-[var(--accent-1)]" />
                 <GlassCard variant="interactive" className="p-6" spotlight>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <p className="mono-caption">{exp.start} → {exp.end}</p>
                     {exp.tag && (
-                      <Badge tone="accent" className="border-0 text-[10px] uppercase tracking-wider">
+                      <Badge tone="accent">
                         {exp.tag}
                       </Badge>
                     )}
@@ -47,7 +44,7 @@ export function Experience() {
                   <ul className="mt-5 space-y-3">
                     {exp.bullets.map((b, idx) => (
                       <li key={idx} className="flex gap-3 text-sm leading-relaxed text-text-secondary">
-                        <span className="mt-2 inline-block h-1 w-3 flex-shrink-0 rounded-full bg-[var(--accent-2)]" />
+                        <span className="mt-2 inline-block h-1 w-3 flex-shrink-0 rounded-full bg-[var(--accent-1)]" />
                         <span>{b}</span>
                       </li>
                     ))}

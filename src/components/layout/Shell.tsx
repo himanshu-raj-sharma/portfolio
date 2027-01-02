@@ -24,7 +24,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           <SmoothScroll />
           <CursorHoverBinder />
           <div className="app-shell">
-            <div className="film-grain" aria-hidden />
             <a href="#main" className="skip-link">
               Skip to content
             </a>

@@ -9,18 +9,17 @@ export function Skills() {
     <Section id="skills" density="tight">
       <Container size="lg">
         <SectionHeading
-          number="04"
           caption="Toolbox"
           title={
             <>
               The tools I
               <br />
-              <span className="bg-[linear-gradient(120deg,var(--accent-2),var(--accent-1))] bg-clip-text text-transparent">
+              <span className="text-text-secondary">
                 reach for.
               </span>
             </>
           }
-          description="Stack and tooling — grouped by what they're good at. I lean toward boring, well-supported choices."
+          description="Stack and tooling, grouped by use. Preference for boring, well-supported choices."
         />
 
         <div className="mt-block-y grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

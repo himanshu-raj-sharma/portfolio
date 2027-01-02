@@ -17,8 +17,8 @@ export const education: Education[] = [
     start: 'Aug 2023',
     end: 'May 2026',
     notes: [
-      'Specializing in back-end, data engineering and full-stack development.',
-      'Capstone: ACFM-Net — see projects.',
+      'Focus: backend, data engineering, full-stack development.',
+      'Capstone: ACFM-Net. See projects.',
     ],
   },
   {
@@ -29,6 +29,6 @@ export const education: Education[] = [
     location: 'Gaya, Bihar, India',
     start: 'Aug 2019',
     end: 'Jul 2022',
-    notes: ['Foundation in circuits, embedded systems, and signal processing.'],
+    notes: ['Circuits, embedded systems, signal processing.'],
   },
 ];

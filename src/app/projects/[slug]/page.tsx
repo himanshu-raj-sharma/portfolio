@@ -70,7 +70,7 @@ export default async function ProjectCaseStudy({
 
         <header>
           <div className="flex flex-wrap items-center gap-3">
-            <Badge tone="accent" className="border-0 uppercase">
+            <Badge tone="accent">
               {p.category.replace('-', ' / ')}
             </Badge>
             <span className="mono-caption">{p.year}</span>
@@ -133,7 +133,7 @@ export default async function ProjectCaseStudy({
             <ul className="mt-4 space-y-3 text-base leading-relaxed text-text-secondary">
               {p.challenges.map((c) => (
                 <li key={c} className="flex gap-3">
-                  <span className="mt-2 inline-block h-1 w-3 flex-shrink-0 rounded-full bg-[var(--accent-2)]" />
+                  <span className="mt-2 inline-block h-1 w-3 flex-shrink-0 rounded-full bg-[var(--accent-1)]" />
                   {c}
                 </li>
               ))}

@@ -18,16 +18,13 @@ export function FAQ() {
     <Section id="faq" aria-labelledby="faq-heading" density="tight">
       <Container size="lg">
         <SectionHeading
-          number="09"
           caption="FAQ"
           titleId="faq-heading"
           title={
             <>
-              Things people
+              Questions
               <br />
-              <span className="bg-[linear-gradient(120deg,var(--accent-2),var(--accent-1))] bg-clip-text text-transparent">
-                ask first.
-              </span>
+              <span className="text-text-secondary">Pricing, stack, timelines</span>
             </>
           }
         />

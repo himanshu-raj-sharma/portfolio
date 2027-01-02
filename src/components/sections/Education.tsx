@@ -9,15 +9,12 @@ export function Education() {
     <Section id="education" density="tight">
       <Container size="lg">
         <SectionHeading
-          number="06"
           caption="Education"
           title={
             <>
-              The
+              Education
               <br />
-              <span className="bg-[linear-gradient(120deg,var(--accent-2),var(--accent-1))] bg-clip-text text-transparent">
-                classroom bits.
-              </span>
+              <span className="text-text-secondary">B.Tech and diploma</span>
             </>
           }
         />
@@ -38,7 +35,7 @@ export function Education() {
                 {ed.notes && (
                   <ul className="mt-5 space-y-2 text-sm leading-relaxed text-text-secondary">
                     {ed.notes.map((n) => (
-                      <li key={n}>— {n}</li>
+                      <li key={n}>{n}</li>
                     ))}
                   </ul>
                 )}

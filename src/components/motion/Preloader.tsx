@@ -10,7 +10,7 @@ const SESSION_KEY = 'hrsf:preloader-shown';
 const TOTAL_MS = 1200;
 
 /**
- * Preloader — monogram + name reveal with a 0–100 counter, then a glass
+ * Preloader — monogram + name reveal with a 0–100 counter, then a solid
  * panel wipe that reveals the rest of the page. Under 2.5s, skippable,
  * shown once per session.
  *
@@ -102,7 +102,6 @@ export function Preloader() {
           aria-hidden
         >
           <div className="absolute inset-0 bg-[var(--bg-base)]" />
-          <div className="film-grain" />
 
           <div className="absolute inset-0 flex items-center justify-center">
             <motion.div
@@ -111,13 +110,12 @@ export function Preloader() {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col items-center gap-6"
             >
-              <div className="glass relative flex h-24 w-24 items-center justify-center rounded-full text-2xl font-semibold tracking-tighter text-text-primary">
+              <div className="relative flex h-24 w-24 items-center justify-center rounded-xl border border-line bg-bg-elevated text-text-primary">
                 <span className="display text-3xl">{siteConfig.initials}</span>
-                <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_oklch,var(--accent-2)_30%,transparent),transparent_60%)] mix-blend-screen" />
               </div>
               <div className="flex flex-col items-center gap-1">
                 <span className="mono-caption">Loading</span>
-                <span className="display text-xl">{count.toString().padStart(3, '0')}</span>
+                <span className="display text-xl tabular-nums">{count}</span>
               </div>
               <button
                 type="button"
@@ -129,15 +127,7 @@ export function Preloader() {
             </motion.div>
           </div>
 
-          {/* Glass wipe */}
-          <motion.div
-            aria-hidden
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: done ? 1 : 0 }}
-            transition={{ duration: 0.7, ease: [0.83, 0, 0.17, 1] }}
-            style={{ transformOrigin: 'top' }}
-            className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklch,var(--accent-1)_20%,var(--bg-base))_0%,var(--bg-base)_60%)] backdrop-blur-2xl"
-          />
+          {/* Solid wipe */}
           <motion.div
             aria-hidden
             initial={{ scaleY: 0 }}

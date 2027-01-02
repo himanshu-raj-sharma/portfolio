@@ -4,24 +4,9 @@ import { z } from 'zod';
  * Project types are referenced both in the Services cards (CTA prefill) and
  * in the contact form's select. Keep this enum and the contact schema in sync.
  */
-export const projectTypes = [
-  'ai-ml',
-  'full-stack-web',
-  'ecommerce',
-  'mobile-app',
-  'wordpress',
-  'backend-api',
-  'cloud-devops',
-  'other',
-] as const;
+export const projectTypes = ['ai-ml', 'full-stack-web', 'backend-api', 'other'] as const;
 
-export const budgetRanges = [
-  'under-5k',
-  '5k-15k',
-  '15k-50k',
-  '50k-plus',
-  'discuss',
-] as const;
+export const budgetRanges = ['15k-50k', '50k-2l', '2l-plus', 'discuss'] as const;
 
 export const timelines = ['asap', '1-3-months', '3-6-months', 'flexible'] as const;
 
@@ -84,7 +69,7 @@ export const contactSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(20, 'A little more detail helps — at least 20 characters.')
+    .min(20, 'At least 20 characters. Add scope, constraints, or links.')
     .max(4000, 'Please keep it under 4000 characters.'),
   // Honeypot field name is dynamic; we'll validate it separately in the API route
   hp_field_name: z.string().optional(),
@@ -113,21 +98,16 @@ export function createContactSchemaWithHoneypot<H extends string>(honeypotFieldN
 }
 
 export const projectTypeLabels: Record<(typeof projectTypes)[number], string> = {
-  'ai-ml': 'AI / ML & data engineering',
-  'full-stack-web': 'Full-stack web app',
-  ecommerce: 'E-commerce site',
-  'mobile-app': 'Mobile / cross-platform app',
-  wordpress: 'WordPress / Elementor site',
-  'backend-api': 'Backend API or database design',
-  'cloud-devops': 'Cloud deployment / DevOps',
+  'ai-ml': 'AI & retrieval systems',
+  'full-stack-web': 'Full-stack product engineering',
+  'backend-api': 'Backend & cloud infrastructure',
   other: 'Something else',
 };
 
 export const budgetLabels: Record<(typeof budgetRanges)[number], string> = {
-  'under-5k': 'Under ₹5,000 / $1k',
-  '5k-15k': '₹5k–₹15k / $1k–$3k',
-  '15k-50k': '₹15k–₹50k / $3k–$10k',
-  '50k-plus': '₹50k+ / $10k+',
+  '15k-50k': '₹15k–₹50k / $1k–$5k',
+  '50k-2l': '₹50k–₹2L / $5k–$25k',
+  '2l-plus': '₹2L+ / $25k+',
   discuss: "Let's discuss",
 };
 

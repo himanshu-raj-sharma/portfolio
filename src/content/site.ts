@@ -13,9 +13,9 @@ export const siteConfig = {
   initials: 'HR',
   role: 'Applied AI Engineer',
   tagline:
-    'I build AI-assisted products end to end — multi-tenant SaaS, LLM pipelines and the backend that keeps them honest.',
+    'I build multi-tenant SaaS, LLM pipelines, and the backend systems behind them.',
   description:
-    'Portfolio of Himanshu Raj Sharma — Applied AI Engineer and founder of Niyuvia, building multi-tenant AI products with Python, FastAPI, Next.js, PostgreSQL and pgvector.',
+    'Portfolio of Himanshu Raj Sharma, Applied AI Engineer and founder of Niyuvia. Multi-tenant AI products built with Python, FastAPI, Next.js, PostgreSQL, and pgvector.',
   /**
    * Base city. Noida is the current base (and where I work from); Dehradun
    * is where the B.Tech was completed and where Niyuvia is built; Gaya is

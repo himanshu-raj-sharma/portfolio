@@ -9,13 +9,11 @@ import { Certifications } from '@/components/sections/Certifications';
 import { Process } from '@/components/sections/Process';
 import { FAQ } from '@/components/sections/FAQ';
 import { Contact } from '@/components/sections/Contact';
-import { TechMarquee } from '@/components/sections/TechMarquee';
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <TechMarquee />
       <About />
       <Services />
       <Projects />

@@ -141,8 +141,7 @@ export function Footer() {
 
           <div className="relative z-10 mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-xs text-text-muted">
             <p>
-              © {year} {siteConfig.name}. Built in {siteConfig.location.split(',')[0]} — ships
-              from anywhere.
+              © {year} {siteConfig.name}. Based in {siteConfig.location.split(',')[0]}.
             </p>
             <div className="flex items-center gap-3">
               {siteConfig.social.github && (

@@ -24,7 +24,7 @@ export default function ProjectsIndexPage() {
             <>
               Everything
               <br />
-              <span className="bg-[linear-gradient(120deg,var(--accent-2),var(--accent-1))] bg-clip-text text-transparent">
+              <span className="text-text-secondary">
                 I&apos;ve shipped.
               </span>
             </>
@@ -37,7 +37,7 @@ export default function ProjectsIndexPage() {
             <li key={p.slug}>
               <GlassCard variant="interactive" spotlight className="h-full p-7">
                 <div className="flex items-center justify-between">
-                  <Badge tone="accent" className="border-0 uppercase">
+                  <Badge tone="accent">
                     {p.category.replace('-', ' / ')}
                   </Badge>
                   <span className="mono-caption">{p.year}</span>

@@ -1,13 +1,7 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
-import {
-  motion,
-  useScroll,
-  useTransform,
-  AnimatePresence,
-  type MotionValue,
-} from 'framer-motion';
+import { useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Filter } from 'lucide-react';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
@@ -16,7 +10,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { Badge } from '@/components/ui/Badge';
 import { projects, projectCategories } from '@content/projects';
 import type { ProjectCategory } from '@content/projects';
-import { motionTokens, usePrefersReducedMotion } from '@/lib/motion-tokens';
+import { motionTokens } from '@/lib/motion-tokens';
 import { cn } from '@/lib/utils';
 
 export function Projects() {
@@ -25,29 +19,21 @@ export function Projects() {
     () => (filter === 'all' ? projects : projects.filter((p) => p.category === filter)),
     [filter],
   );
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  // Kept deliberately small: the badge row lives inside a padded,
-  // overflow-hidden card, so a large offset slid it into the title.
-  const yDecor = useTransform(scrollYProgress, [0, 1], [10, -10]);
-  const reduced = usePrefersReducedMotion();
-
   return (
-    <Section id="projects" ref={ref} density="tight">
+    <Section id="projects" density="tight">
       <Container size="lg">
         <SectionHeading
-          number="03"
           caption="Selected work"
           title={
             <>
               A few things
               <br />
-              <span className="bg-[linear-gradient(120deg,var(--accent-2),var(--accent-1))] bg-clip-text text-transparent">
+              <span className="text-text-secondary">
                 I&apos;ve shipped.
               </span>
             </>
           }
-          description="Filter the list — case studies have deeper write-ups."
+          description="Filter by category. Case studies have detailed write-ups."
         />
 
         <div
@@ -67,7 +53,7 @@ export function Projects() {
                 onClick={() => setFilter(c.id)}
                 aria-pressed={isActive}
                 className={cn(
-                  'rounded-full border px-3 py-1.5 text-xs transition-all duration-300',
+                  'rounded-full border px-3 py-1.5 text-xs transition-colors duration-150',
                   isActive
                     ? 'border-[color-mix(in_oklch,var(--accent-1)_60%,transparent)] bg-[color-mix(in_oklch,var(--accent-1)_14%,transparent)] text-text-primary'
                     : 'border-line text-text-secondary hover:text-text-primary',
@@ -109,8 +95,6 @@ export function Projects() {
                   category={p.category}
                   summary={p.summary}
                   stack={p.stack}
-                  yDecor={yDecor}
-                  reduced={reduced}
                 />
               </motion.li>
             ))}
@@ -130,8 +114,6 @@ function ProjectCard({
   category,
   summary,
   stack,
-  yDecor,
-  reduced,
 }: {
   index: number;
   slug: string;
@@ -141,8 +123,6 @@ function ProjectCard({
   category: ProjectCategory;
   summary: string;
   stack: string[];
-  yDecor: MotionValue<number>;
-  reduced: boolean;
 }) {
   const offset = index % 3 === 1;
   return (
@@ -157,15 +137,10 @@ function ProjectCard({
       )}
       data-cursor="View"
     >
-      <motion.div
-        style={offset && !reduced ? { y: yDecor } : undefined}
-        className="flex items-center justify-between"
-      >
-        <Badge tone="accent" className="border-0 uppercase">
-          {category.replace('-', ' / ')}
-        </Badge>
+      <div className="flex items-center justify-between">
+        <Badge tone="accent">{category.replace('-', ' / ')}</Badge>
         <span className="mono-caption">{year}</span>
-      </motion.div>
+      </div>
       <h3 className="display-sm mt-6 text-2xl text-text-primary md:text-3xl">{title}</h3>
       <p className="mt-2 text-sm text-text-secondary md:text-base">{subtitle}</p>
       <p className="mt-5 text-[15px] leading-relaxed text-text-secondary">{summary}</p>

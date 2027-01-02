@@ -41,12 +41,12 @@ export function CustomCursor() {
     <>
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[80] h-2 w-2 rounded-full bg-[var(--accent-2)] mix-blend-screen"
+        className="pointer-events-none fixed left-0 top-0 z-[80] h-2 w-2 rounded-full bg-text-primary"
         style={{ x: dotX, y: dotY }}
       />
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[80] flex h-9 items-center justify-center rounded-full border border-[color-mix(in_oklch,var(--accent-1)_55%,transparent)] bg-[color-mix(in_oklch,var(--accent-1)_10%,transparent)] text-[11px] uppercase tracking-[0.18em] text-text-primary backdrop-blur-md"
+        className="pointer-events-none fixed left-0 top-0 z-[80] flex h-9 items-center justify-center rounded-full border border-line bg-bg-elevated text-[11px] text-text-primary"
         style={{
           x: ringX,
           y: ringY,

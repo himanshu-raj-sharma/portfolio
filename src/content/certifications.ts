@@ -55,7 +55,7 @@ export const certificationGroups: CertificationGroup[] = [
  * teach Computer Science in Bihar schools.
  */
 export const professionalQualification = {
-  label: 'Bihar Secondary Teacher Eligibility Test (STET) — Paper II (Computer Science)',
+  label: 'Bihar Secondary Teacher Eligibility Test (STET), Paper II (Computer Science)',
   status: 'Qualified',
   year: '2026',
 } as const;
@@ -74,24 +74,24 @@ export type CredentialHighlight = {
 
 export const credentialHighlights: CredentialHighlight[] = [
   {
-    name: 'Bihar Secondary Teacher Eligibility Test (STET) — Paper II (Computer Science)',
+    name: 'Bihar Secondary Teacher Eligibility Test (STET), Paper II (Computer Science)',
     type: 'EducationalOccupationalCredential',
     year: '2026',
   },
   {
-    name: 'IBM — Docker, Kubernetes & OpenShift',
+    name: 'IBM: Docker, Kubernetes & OpenShift',
     type: 'EducationalOccupationalCredential',
   },
   {
-    name: 'IBM — Cybersecurity Essentials',
+    name: 'IBM: Cybersecurity Essentials',
     type: 'EducationalOccupationalCredential',
   },
   {
-    name: 'University of Maryland — Entrepreneurship Specialization',
+    name: 'University of Maryland: Entrepreneurship Specialization',
     type: 'EducationalOccupationalCredential',
   },
   {
-    name: 'University at Buffalo — Blockchain Basics',
+    name: 'University at Buffalo: Blockchain Basics',
     type: 'EducationalOccupationalCredential',
   },
 ];

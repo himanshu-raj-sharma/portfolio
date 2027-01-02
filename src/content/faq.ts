@@ -4,41 +4,26 @@ export const faqs: FAQItem[] = [
   {
     question: 'How do you price projects?',
     answer:
-      'Fixed-price for defined scopes, weekly rate for ongoing work. I share a written estimate after the discovery call — no surprises.',
+      'Fixed price for a defined scope. Weekly rate for ongoing work. The estimate is written and issued before kickoff.',
   },
   {
-    question: 'How long does a typical project take?',
+    question: 'How long does a project take?',
     answer:
-      'A small marketing site ships in 1–3 weeks. A full-stack web app MVP usually takes 6–10 weeks. I commit to a date and miss it rarely.',
+      'A full-stack MVP is typically 6 to 10 weeks. The date is committed in writing once scope is fixed, and slippage is reported with a revised date, not discovered at delivery.',
   },
   {
-    question: 'Which tech stack do you prefer?',
+    question: 'Which stack do you use?',
     answer:
-      'Python and FastAPI on the back, Next.js and TypeScript on the front, PostgreSQL with pgvector for data, Docker and GitHub Actions to ship it. I will push back if a different choice fits the problem better.',
+      'Python and FastAPI on the backend, Next.js and TypeScript on the frontend, PostgreSQL with pgvector for data, Docker and GitHub Actions for delivery. A different stack is used when the problem requires it, and the reason is stated in the proposal.',
   },
   {
-    question: 'How do you keep AI features honest in production?',
+    question: 'How are AI features kept reliable in production?',
     answer:
-      'Every AI output is schema-validated before it is stored, PII is redacted before anything leaves your infrastructure, and matches are scored against explicit evidence rather than a model’s opinion. The AI surfaces a recommendation — a human still makes the decision.',
-  },
-  {
-    question: 'How many revisions are included?',
-    answer:
-      'Two rounds of revisions per deliverable are baked into the estimate. Beyond that I bill hourly so the work stays fair for both of us.',
+      'Every model output is schema-validated before it is stored. PII is redacted before data leaves your infrastructure. Matches are scored against explicit evidence, not a model opinion. The system surfaces a recommendation. A human makes the decision.',
   },
   {
     question: 'What happens after launch?',
     answer:
-      'Every project ships with a 30-day hand-off window. After that I offer monthly maintenance or a one-off retainer — whatever fits.',
-  },
-  {
-    question: 'Do you sign NDAs and contracts?',
-    answer:
-      'Yes. Standard MSA + project SOW before kickoff. Happy to use your legal team’s paper or provide mine.',
-  },
-  {
-    question: 'Can you work with my existing designer / agency?',
-    answer:
-      'Frequently. I’m happy to integrate with in-house teams and partner agencies — clear roles up front make it work.',
+      'A 30-day hand-off window for fixes and small corrections is included. Monthly maintenance or a retainer is available after that, by agreement.',
   },
 ];

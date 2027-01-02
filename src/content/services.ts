@@ -1,12 +1,5 @@
 import type { ComponentType } from 'react';
-import {
-  LayoutTemplate,
-  ShoppingCart,
-  Smartphone,
-  Server,
-  Cloud,
-  BrainCircuit,
-} from 'lucide-react';
+import { BrainCircuit, LayoutTemplate, Server } from 'lucide-react';
 import type { projectTypes } from '@/lib/schemas';
 
 export type ServiceItem = {
@@ -20,9 +13,9 @@ export type ServiceItem = {
 export const services: ServiceItem[] = [
   {
     id: 'ai-ml',
-    title: 'AI & Data Engineering',
+    title: 'AI & Retrieval Systems',
     description:
-      'LLM features that survive production — schema-validated extraction, semantic search over your own data, and an evaluation trail a human can audit.',
+      'LLM extraction and semantic retrieval over your own data. Outputs are schema-validated and scored against explicit evidence, so a human can audit every result.',
     deliverables: [
       'Schema-validated LLM extraction',
       'pgvector semantic search',
@@ -33,67 +26,28 @@ export const services: ServiceItem[] = [
   },
   {
     id: 'full-stack-web',
-    title: 'Full-Stack Web Apps',
+    title: 'Full-Stack Product Engineering',
     description:
-      'End-to-end product builds — from spec to deploy. Auth, dashboards, payments, admin tooling, the works.',
+      'Product builds end to end: data model, API, frontend, auth, payments, and admin tooling. A working URL each week, not status decks.',
     deliverables: [
-      'Next.js + TypeScript app',
-      'Database & auth setup',
-      'Admin dashboard',
-      'Analytics & monitoring',
+      'Next.js + TypeScript frontend',
+      'API & database design',
+      'Auth & payments (Stripe, Razorpay)',
+      'Admin dashboard tooling',
     ],
     icon: LayoutTemplate,
   },
   {
-    id: 'ecommerce',
-    title: 'E-commerce Websites',
-    description:
-      'Conversion-focused storefronts with secure checkout, inventory, and a backend your team can actually use.',
-    deliverables: [
-      'Storefront design',
-      'Catalog & inventory',
-      'Payments (Razorpay / Stripe)',
-      'Order management',
-    ],
-    icon: ShoppingCart,
-  },
-  {
-    id: 'mobile-app',
-    title: 'Mobile / Cross-platform Apps',
-    description:
-      'iOS, Android, and PWA — one codebase, native feel. Good for MVPs and small teams that need to ship fast.',
-    deliverables: [
-      'Cross-platform app',
-      'Push notifications',
-      'Offline cache',
-      'Store deployment',
-    ],
-    icon: Smartphone,
-  },
-  {
     id: 'backend-api',
-    title: 'Backend APIs & Database Design',
+    title: 'Backend & Cloud Infrastructure',
     description:
-      'Need a clean API behind an existing site or app? Or to fix a flaky database? I do that.',
+      'APIs, database design, and deployment on AWS or Docker. CI pipelines, migrations, monitoring, and query performance work.',
     deliverables: [
-      'REST API',
-      'Schema & migrations',
-      'Auth & permissions',
-      'API documentation',
+      'REST API & migrations',
+      'CI/CD pipeline',
+      'Cloud setup (AWS, Docker)',
+      'Monitoring & performance tuning',
     ],
     icon: Server,
-  },
-  {
-    id: 'cloud-devops',
-    title: 'Cloud Deployment & Maintenance',
-    description:
-      'AWS / Docker / CI-CD setup, monitoring, cost tuning, and the occasional firefighting call.',
-    deliverables: [
-      'Cloud setup',
-      'CI/CD pipeline',
-      'Monitoring + alerts',
-      'Monthly maintenance',
-    ],
-    icon: Cloud,
   },
 ];

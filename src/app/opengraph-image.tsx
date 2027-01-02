@@ -22,9 +22,8 @@ export default async function OG() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 72,
-          background:
-            'linear-gradient(135deg, #05060a 0%, #1a0e2c 50%, #062336 100%)',
-          color: '#f6f6fb',
+          background: '#0e0f11',
+          color: '#ededed',
           fontFamily: 'sans-serif',
         }}
       >
@@ -33,13 +32,14 @@ export default async function OG() {
             style={{
               width: 56,
               height: 56,
-              borderRadius: 999,
+              borderRadius: 12,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              background: 'linear-gradient(135deg, #915cff, #82dcff)',
-              color: '#0b0b0f',
-              fontWeight: 700,
+              border: '1px solid rgba(255,255,255,0.14)',
+              background: '#17191d',
+              color: '#ededed',
+              fontWeight: 500,
               fontSize: 22,
             }}
           >
@@ -49,18 +49,14 @@ export default async function OG() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ fontSize: 28, opacity: 0.65, letterSpacing: 4, textTransform: 'uppercase' }}>
-            {siteConfig.role}
-          </div>
+          <div style={{ fontSize: 28, opacity: 0.65 }}>{siteConfig.role}</div>
           <div
             style={{
               fontSize: 96,
-              fontWeight: 700,
-              letterSpacing: -3,
+              fontWeight: 500,
+              letterSpacing: -2,
               lineHeight: 0.95,
-              backgroundImage: 'linear-gradient(120deg, #82dcff, #915cff)',
-              backgroundClip: 'text',
-              color: 'transparent',
+              color: '#ededed',
             }}
           >
             {siteConfig.name}

@@ -1,51 +1,33 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef, Fragment } from 'react';
+import { motion } from 'framer-motion';
+import { Fragment } from 'react';
 import { Container } from '@/components/ui/Container';
 import { Section, SectionHeading } from '@/components/ui/Section';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { Reveal } from '@/components/ui/Reveal';
-import { motionTokens, usePrefersReducedMotion } from '@/lib/motion-tokens';
-import { clamp } from '@/lib/utils';
+import { motionTokens } from '@/lib/motion-tokens';
 import { aboutParagraphs, aboutStats } from '@content/about';
 
 export function About() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-  // Subtle parallax on the copy column. The output is clamped so the column
-  // can never drift far enough to collide with the section heading or the
-  // stat row, even if the scroll range overshoots at the section edges.
-  const rawY = useTransform(scrollYProgress, [0, 1], [40, -40]);
-  const y = useTransform(rawY, (value) => clamp(value, -40, 40));
-  // Scroll-linked transforms ignore MotionConfig's reducedMotion="user",
-  // so they have to be switched off explicitly.
-  const reduced = usePrefersReducedMotion();
-
   return (
-    <Section id="about" ref={ref}>
+    <Section id="about">
       <Container size="lg">
         <SectionHeading
-          number="01"
           caption="About"
           title={
             <>
-              An engineer who
+              Backend engineer
               <br />
-              <span className="bg-[linear-gradient(120deg,var(--accent-2),var(--accent-1))] bg-clip-text text-transparent">
-                ships, not decks.
-              </span>
+              <span className="text-text-secondary">Shipping AI products</span>
             </>
           }
-          description="A short intro, the kind of work I like, and how I run projects."
+          description="Introduction, current product, and working method"
         />
 
         <div className="mt-block-y grid grid-cols-1 gap-8 md:grid-cols-12">
-          <motion.div style={reduced ? undefined : { y }} className="md:col-span-7">
+          <div className="md:col-span-7">
             <Reveal>
               <p className="display-sm text-2xl leading-relaxed text-text-primary md:text-3xl">
                 {wordReveal(aboutParagraphs.lead)}
@@ -56,7 +38,7 @@ export function About() {
                 {aboutParagraphs.body}
               </p>
             </Reveal>
-          </motion.div>
+          </div>
 
           <div className="md:col-span-5">
             <Reveal>

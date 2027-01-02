@@ -13,18 +13,15 @@ export function Certifications() {
     <Section id="certifications" density="tight">
       <Container size="lg">
         <SectionHeading
-          number="07"
           caption="Credentials"
           title={
             <>
-              Certified,
+              Certifications
               <br />
-              <span className="bg-[linear-gradient(120deg,var(--accent-2),var(--accent-1))] bg-clip-text text-transparent">
-                not just claimed.
-              </span>
+              <span className="text-text-secondary">Provider courses and STET</span>
             </>
           }
-          description="Provider programmes and a government teaching eligibility test — the stack behind the stack."
+          description="Provider certifications and Bihar STET Paper II (Computer Science), qualified 2026"
         />
 
         <div className="mt-block-y grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -43,7 +40,7 @@ export function Certifications() {
                 <ul className="mt-5 space-y-2.5">
                   {group.items.map((item) => (
                     <li key={item} className="flex gap-3 text-sm leading-relaxed text-text-secondary">
-                      <span className="mt-2 inline-block h-1 w-3 flex-shrink-0 rounded-full bg-[var(--accent-2)]" />
+                      <span className="mt-2 inline-block h-1 w-3 flex-shrink-0 rounded-full bg-[var(--accent-1)]" />
                       {item}
                     </li>
                   ))}

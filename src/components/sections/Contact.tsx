@@ -7,18 +7,17 @@ export function Contact() {
     <Section id="contact" density="loose">
       <Container size="lg">
         <SectionHeading
-          number="10"
           caption="Contact"
           title={
             <>
               Let&apos;s build
               <br />
-              <span className="bg-[linear-gradient(120deg,var(--accent-2),var(--accent-1))] bg-clip-text text-transparent">
+              <span className="text-text-secondary">
                 something.
               </span>
             </>
           }
-          description="Reply within 24 hours. Share as much or as little as you like — I&apos;ll follow up with the right questions."
+          description="Reply within 24 hours. Share as much or as little as you like. I will follow up with the right questions."
         />
 
         <div className="mt-block-y">

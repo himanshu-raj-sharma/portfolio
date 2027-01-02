@@ -37,24 +37,20 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-primary',
-        scrolled ? 'pt-3' : 'pt-6',
+        'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-150 ease-primary',
+        scrolled
+          ? 'border-line bg-[color-mix(in_oklch,var(--bg-base)_88%,transparent)] backdrop-blur-md'
+          : 'border-transparent bg-transparent',
       )}
     >
       <Container size="lg">
-        <nav
-          className={cn(
-            'glass spotlight flex items-center justify-between rounded-full px-4 py-2 md:px-6 md:py-3',
-            scrolled && 'shadow-glass-lg',
-          )}
-          aria-label="Primary"
-        >
+        <nav className="flex h-16 items-center justify-between" aria-label="Primary">
           <Link
             href="/"
-            className="group flex items-center gap-2 text-sm font-semibold tracking-tight"
+            className="group flex items-center gap-2 text-sm font-medium tracking-tight"
             data-cursor="Home"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--accent-1),var(--accent-2))] text-[11px] font-bold text-text-inverse">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-line bg-bg-elevated font-mono text-[11px] text-text-primary">
               {siteConfig.initials}
             </span>
             <span className="hidden md:inline">{siteConfig.shortName}</span>
@@ -78,7 +74,7 @@ export function Navbar() {
             <button
               type="button"
               aria-label="Toggle theme"
-              className="glass glass-interactive inline-flex h-9 w-9 items-center justify-center rounded-full"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-bg-elevated text-text-secondary transition-colors duration-150 hover:text-text-primary"
               onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
               data-cursor="Theme"
             >
@@ -104,7 +100,7 @@ export function Navbar() {
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="glass inline-flex h-9 w-9 items-center justify-center rounded-full md:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-bg-elevated text-text-secondary md:hidden"
               onClick={() => setOpen((v) => !v)}
               data-cursor="Menu"
             >
@@ -124,15 +120,15 @@ export function Navbar() {
             transition={{ duration: 0.4, ease: motionTokens.easing.primary }}
             className="md:hidden"
           >
-            <Container size="lg" className="mt-3">
-              <div className="glass spotlight rounded-glass p-5">
+            <Container size="lg" className="mt-2">
+              <div className="rounded-xl border border-line bg-bg-elevated p-4">
                 <ul className="flex flex-col gap-1">
                   {navLinks.map((link) => (
                     <li key={link.href}>
                       <a
                         href={link.href}
                         onClick={() => setOpen(false)}
-                        className="block rounded-2xl px-4 py-3 text-base text-text-secondary hover:bg-[color-mix(in_oklch,var(--accent-1)_10%,transparent)] hover:text-text-primary"
+                        className="block rounded-lg px-4 py-3 text-base text-text-secondary hover:bg-[color-mix(in_oklch,var(--text-primary)_6%,transparent)] hover:text-text-primary"
                       >
                         {link.label}
                       </a>

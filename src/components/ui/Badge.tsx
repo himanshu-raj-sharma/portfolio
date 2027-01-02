@@ -10,9 +10,8 @@ export function Badge({ className, children, tone = 'default', ...rest }: BadgeP
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border border-line bg-[color-mix(in_oklch,var(--glass-bg)_120%,transparent)] px-3 py-1 text-xs font-medium tracking-tight',
-        tone === 'accent' &&
-          'border-[color-mix(in_oklch,var(--accent-1)_50%,transparent)] text-[color-mix(in_oklch,var(--accent-2)_85%,var(--text-primary))]',
+        'inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-elevated px-3 py-1 text-xs font-normal text-text-secondary',
+        tone === 'accent' && 'text-text-primary',
         className,
       )}
       {...rest}

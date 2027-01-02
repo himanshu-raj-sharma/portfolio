@@ -11,12 +11,12 @@ export const aboutParagraphs = {
    * avoid markup — plain text only.
    */
   lead:
-    "I'm a Computer Science Engineer (B.Tech CSE, 2026) and the founding developer of Niyuvia, a multi-tenant AI-assisted applicant tracking SaaS I designed and built end to end (0 to 1). I specialise in evidence-backed AI — schema-validated LLM extraction and pgvector semantic matching that supports a human decision instead of replacing it.",
+    'Computer Science Engineer (B.Tech, 2026). Founding developer of Niyuvia, a multi-tenant applicant tracking system built end to end. Scope: data model, API authorization, schema-validated LLM resume extraction, and pgvector matching scored against job requirements. Matching returns evidence for a recruiter to review. It does not advance candidates automatically.',
   /**
    * The supporting paragraph. Rendered as body copy.
    */
   body:
-    "I work in tight loops: short briefs, weekly demos, and clean handoffs. My stack is Python, FastAPI, Next.js and PostgreSQL with pgvector, but the part I care about most is the boring half — authorization on every query, migrations that don't drift, and tests that fail when the product breaks.",
+    'Working method: short briefs, weekly demos, written handoffs. Stack: Python, FastAPI, Next.js, PostgreSQL, pgvector. Recurring concerns: authorization on every query, migrations under version control, and automated tests that fail when behaviour changes.',
 } as const;
 
 export type AboutStat = {

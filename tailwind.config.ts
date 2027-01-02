@@ -23,7 +23,6 @@ const config: Config = {
         },
         accent: {
           1: 'var(--accent-1)',
-          2: 'var(--accent-2)',
         },
         text: {
           primary: 'var(--text-primary)',
@@ -41,7 +40,7 @@ const config: Config = {
       fontSize: {
         // Editorial display scale
         'hero-sm': 'clamp(2.75rem, 8vw, 4.5rem)',
-        hero: 'clamp(3.5rem, 12vw, 9rem)',
+        hero: 'clamp(2.75rem, 7vw, 4.5rem)',
         'section-title': 'clamp(2.25rem, 5vw, 4rem)',
         'section-lead': 'clamp(1rem, 1.4vw, 1.125rem)',
       },
@@ -61,14 +60,12 @@ const config: Config = {
         'stack-y': 'clamp(1.5rem, 3vw, 2.5rem)',
       },
       borderRadius: {
-        glass: '1.25rem',
-        'glass-lg': '1.75rem',
+        glass: '0.75rem',
+        'glass-lg': '1rem',
       },
       boxShadow: {
-        glass: '0 18px 60px -24px var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight)',
-        'glass-lg':
-          '0 30px 90px -30px var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight)',
-        glow: '0 0 40px -8px var(--accent-1)',
+        glass: '0 1px 2px rgba(0, 0, 0, 0.16)',
+        'glass-lg': '0 1px 2px rgba(0, 0, 0, 0.2)',
       },
       backdropBlur: {
         glass: '20px',
@@ -82,24 +79,9 @@ const config: Config = {
           '0%': { opacity: '0', transform: 'translateY(12px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        'marquee-x': {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
-        shimmer: {
-          '0%': { transform: 'translateX(-120%)' },
-          '100%': { transform: 'translateX(120%)' },
-        },
-        'pulse-glow': {
-          '0%, 100%': { opacity: '0.6' },
-          '50%': { opacity: '1' },
-        },
       },
       animation: {
         'fade-up': 'fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
-        'marquee-x': 'marquee-x 40s linear infinite',
-        shimmer: 'shimmer 1.6s ease-in-out infinite',
-        'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
       },
     },
   },

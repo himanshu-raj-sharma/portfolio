@@ -17,7 +17,6 @@ import {
 } from '@/lib/schemas';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { GlassButton, GlassLinkButton } from '@/components/ui/GlassButton';
-import { MagneticButton } from '@/components/motion/MagneticButton';
 import { siteConfig } from '@content/site';
 import {
   CONTACT_PREFILL_EVENT,
@@ -136,7 +135,7 @@ export function ContactForm() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 220, damping: 16 }}
-                  className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--accent-1),var(--accent-2))]"
+                  className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-bg-inverse"
                 >
                   <Check size={26} className="text-text-inverse" strokeWidth={2.4} />
                 </motion.span>
@@ -301,23 +300,22 @@ export function ContactForm() {
                         <Calendar size={16} /> Book a call
                       </GlassLinkButton>
                     )}
-                    <MagneticButton label="Send">
-                      <GlassButton
-                        type="submit"
-                        size="lg"
-                        variant="primary"
-                        disabled={status === 'submitting'}
-                        className="w-full md:w-auto"
-                      >
-                        {status === 'submitting' ? (
-                          <>
-                            <Loader2 size={16} className="animate-spin" /> Sending…
-                          </>
-                        ) : (
-                          <>Send inquiry</>
-                        )}
-                      </GlassButton>
-                    </MagneticButton>
+                    <GlassButton
+                      type="submit"
+                      size="lg"
+                      variant="primary"
+                      disabled={status === 'submitting'}
+                      className="w-full md:w-auto"
+                      data-cursor="Send"
+                    >
+                      {status === 'submitting' ? (
+                        <>
+                          <Loader2 size={16} className="animate-spin" /> Sending…
+                        </>
+                      ) : (
+                        <>Send inquiry</>
+                      )}
+                    </GlassButton>
                   </div>
                 </div>
 

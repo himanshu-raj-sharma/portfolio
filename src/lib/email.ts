@@ -63,7 +63,7 @@ function renderConfirmationEmail(input: ContactInput): string {
       <h2 style="margin:0 0 12px">Hi ${firstName},</h2>
       <p>Thanks for reaching out about <strong>${escape(projectTypeLabels[input.projectType])}</strong>. I read every message myself and typically reply within 24 hours.</p>
       <p>For your records, here's what you sent:</p>
-      <blockquote style="border-left:3px solid #915cff;padding:8px 12px;margin:16px 0;color:#444;white-space:pre-wrap">${escape(input.message)}</blockquote>
+      <blockquote style="border-left:3px solid #2456c8;padding:8px 12px;margin:16px 0;color:#444;white-space:pre-wrap">${escape(input.message)}</blockquote>
       <p>— Himanshu</p>
     </div>
   `;

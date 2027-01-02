@@ -37,12 +37,6 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
 });
 
 type SectionHeadingProps = {
-  /**
-   * The oversized section number. Optional — standalone routes (e.g.
-   * `/projects`) are not part of the home page's numbered sequence and would
-   * otherwise show a duplicate or misleading number.
-   */
-  number?: string;
   caption: string;
   title: ReactNode;
   description?: ReactNode;
@@ -58,11 +52,10 @@ type SectionHeadingProps = {
 };
 
 /**
- * SectionHeading — oversized mono section number on the left, expressive
- * display title on the right. Used at the top of every section.
+ * SectionHeading — mono caption over the display title, with an optional
+ * description on the right. Used at the top of every section.
  */
 export function SectionHeading({
-  number,
   caption,
   title,
   description,
@@ -78,18 +71,11 @@ export function SectionHeading({
         className,
       )}
     >
-      <div className="flex items-start gap-5">
-        {number && (
-          <span className="mono-caption mt-2 inline-flex h-8 min-w-[2.5rem] items-center justify-center rounded-full border border-line px-3 text-[11px]">
-            {number}
-          </span>
-        )}
-        <div className="flex flex-col">
-          <span className="mono-caption">{caption}</span>
-          <h2 id={titleId} className="display text-section-title text-text-primary">
-            {title}
-          </h2>
-        </div>
+      <div className="flex flex-col">
+        <span className="mono-caption">{caption}</span>
+        <h2 id={titleId} className="display text-section-title text-text-primary">
+          {title}
+        </h2>
       </div>
       {description && (
         <p className="lead max-w-md md:text-right">{description}</p>
