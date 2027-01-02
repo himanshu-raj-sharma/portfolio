@@ -49,28 +49,17 @@ export function Certifications() {
             </Reveal>
           ))}
 
-          <Reveal delay={certificationGroups.length * 60}>
-            <GlassCard variant="elevated" className="h-full p-6" spotlight>
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="display-sm text-xl text-text-primary">
-                    Professional Qualification
-                  </h3>
-                  <p className="mono-caption mt-1">Teaching eligibility · {professionalQualification.year}</p>
-                </div>
-                <span className="glass inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl">
-                  <BadgeCheck size={18} strokeWidth={1.6} />
-                </span>
-              </div>
-              <p className="mt-5 text-sm leading-relaxed text-text-secondary">
-                {professionalQualification.label}
-              </p>
-              <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[color-mix(in_oklch,var(--accent-1)_45%,transparent)] bg-[color-mix(in_oklch,var(--accent-1)_12%,transparent)] px-3 py-1 text-xs text-text-primary">
-                <BadgeCheck size={12} /> {professionalQualification.status}
-              </p>
-            </GlassCard>
-          </Reveal>
         </div>
+
+        <Reveal delay={certificationGroups.length * 60}>
+          <GlassCard className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 p-5" spotlight>
+            <p className="mono-caption">Professional qualification · Teaching eligibility</p>
+            <p className="text-sm text-text-secondary">{professionalQualification.label}</p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_oklch,var(--accent-1)_45%,transparent)] bg-[color-mix(in_oklch,var(--accent-1)_12%,transparent)] px-3 py-1 text-xs text-text-primary">
+              <BadgeCheck size={12} /> {professionalQualification.status} · {professionalQualification.year}
+            </p>
+          </GlassCard>
+        </Reveal>
       </Container>
     </Section>
   );

@@ -28,7 +28,7 @@ export default function ResumePage() {
       <Container size="md">
         <Link
           href="/"
-          className="mb-8 inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary"
+          className="mb-8 inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary print:hidden"
         >
           <ArrowLeft size={14} /> Back home
         </Link>
@@ -42,7 +42,7 @@ export default function ResumePage() {
           </div>
           <a
             href={siteConfig.resumeUrl}
-            className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm"
+            className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm print:hidden"
           >
             <Download size={14} /> Download PDF
           </a>
@@ -70,7 +70,7 @@ export default function ResumePage() {
                 {exp.location && <p className="mt-1 text-sm text-text-muted">{exp.location}</p>}
                 <ul className="mt-3 space-y-2 text-sm text-text-secondary">
                   {exp.bullets.map((b) => (
-                    <li key={b}>— {b}</li>
+                    <li key={b}>{b}</li>
                   ))}
                 </ul>
               </li>
@@ -124,7 +124,7 @@ export default function ResumePage() {
                 </div>
                 <ul className="mt-2 space-y-1.5 text-sm text-text-secondary">
                   {group.items.map((item) => (
-                    <li key={item}>— {item}</li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>

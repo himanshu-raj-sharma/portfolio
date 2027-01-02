@@ -33,7 +33,7 @@ const isDev = process.env.NODE_ENV !== 'production';
 
 const csp = [
   "default-src 'self'",
-  // Inline styles needed by Tailwind + Framer Motion + dynamic <style> tags
+  // Inline styles needed by Tailwind + dynamic <style> tags
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
@@ -79,13 +79,21 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
-    optimizePackageImports: ['lucide-react', 'framer-motion'],
+    optimizePackageImports: ['lucide-react'],
   },
   async headers() {
     return [
       {
         source: '/:path*',
         headers: securityHeaders,
+      },
+      {
+        // Static images in public/ rarely change; long immutable caching.
+        // Rename the file (e.g. portrait-2.jpg) when replacing one.
+        source: '/:path*.(jpg|jpeg|png|webp|avif|svg|ico)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
       },
     ];
   },

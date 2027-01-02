@@ -72,7 +72,7 @@ export function Navbar() {
             <button
               type="button"
               aria-label="Toggle theme"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-bg-elevated text-text-secondary transition-colors duration-150 hover:text-text-primary"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-bg-elevated text-text-secondary transition-colors duration-150 hover:text-text-primary"
               onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
               data-cursor="Theme"
             >
@@ -98,7 +98,7 @@ export function Navbar() {
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-bg-elevated text-text-secondary md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-bg-elevated text-text-secondary md:hidden"
               onClick={() => setOpen((v) => !v)}
               data-cursor="Menu"
             >

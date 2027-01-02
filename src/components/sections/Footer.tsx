@@ -150,7 +150,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line"
                 >
                   <Github size={13} />
                 </a>
@@ -161,7 +161,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line"
                 >
                   <Linkedin size={13} />
                 </a>
@@ -169,7 +169,7 @@ export function Footer() {
               <a
                 href={`mailto:${siteConfig.email}`}
                 aria-label="Email"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line"
               >
                 <Mail size={13} />
               </a>

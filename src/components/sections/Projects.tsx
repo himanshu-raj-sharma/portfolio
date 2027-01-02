@@ -50,7 +50,7 @@ export function Projects() {
                 onClick={() => setFilter(c.id)}
                 aria-pressed={isActive}
                 className={cn(
-                  'rounded-full border px-3 py-1.5 text-xs transition-colors duration-150',
+                  'inline-flex h-11 items-center rounded-full border px-4 text-xs transition-colors duration-150',
                   isActive
                     ? 'border-[color-mix(in_oklch,var(--accent-1)_60%,transparent)] bg-[color-mix(in_oklch,var(--accent-1)_14%,transparent)] text-text-primary'
                     : 'border-line text-text-secondary hover:text-text-primary',

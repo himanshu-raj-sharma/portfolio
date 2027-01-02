@@ -335,6 +335,33 @@ h2.display span,
   transform: translateY(0);
 }
 
+/* Print — clean black-on-white resume output */
+@media print {
+  header,
+  footer,
+  .skip-link {
+    display: none !important;
+  }
+  .app-shell::before {
+    display: none;
+  }
+  main {
+    padding-top: 0 !important;
+  }
+  html,
+  body,
+  .app-shell,
+  .glass {
+    background: #fff !important;
+  }
+  * {
+    color: #111 !important;
+    border-color: #ddd !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -159,7 +159,7 @@ export function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-bg-elevated text-text-secondary transition-colors duration-150 hover:text-text-primary"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg-elevated text-text-secondary transition-colors duration-150 hover:text-text-primary"
               >
                 <Github size={16} strokeWidth={1.5} />
               </a>
@@ -168,7 +168,7 @@ export function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-bg-elevated text-text-secondary transition-colors duration-150 hover:text-text-primary"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-bg-elevated text-text-secondary transition-colors duration-150 hover:text-text-primary"
               >
                 <Linkedin size={16} strokeWidth={1.5} />
               </a>
