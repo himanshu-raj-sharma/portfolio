@@ -22,8 +22,8 @@ export default async function OG() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 72,
-          background: '#0e0f11',
-          color: '#ededed',
+          background: '#080b16',
+          color: '#f1f0ff',
           fontFamily: 'sans-serif',
         }}
       >
@@ -36,9 +36,8 @@ export default async function OG() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              border: '1px solid rgba(255,255,255,0.14)',
-              background: '#17191d',
-              color: '#ededed',
+              background: 'linear-gradient(135deg, #7c3aed, #2563eb)',
+              color: '#ffffff',
               fontWeight: 500,
               fontSize: 22,
             }}
@@ -56,7 +55,9 @@ export default async function OG() {
               fontWeight: 500,
               letterSpacing: -2,
               lineHeight: 0.95,
-              color: '#ededed',
+              backgroundImage: 'linear-gradient(92deg, #a78bfa, #22d3ee 55%, #fb7185)',
+              backgroundClip: 'text',
+              color: 'transparent',
             }}
           >
             {siteConfig.name}

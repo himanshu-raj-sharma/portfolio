@@ -11,7 +11,8 @@ export function Badge({ className, children, tone = 'default', ...rest }: BadgeP
     <span
       className={cn(
         'inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-elevated px-3 py-1 text-xs font-normal text-text-secondary',
-        tone === 'accent' && 'text-text-primary',
+        tone === 'accent' &&
+          'border-transparent bg-[linear-gradient(135deg,#7c3aed,#2563eb)] font-medium text-white',
         className,
       )}
       {...rest}

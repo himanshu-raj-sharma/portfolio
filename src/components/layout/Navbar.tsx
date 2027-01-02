@@ -4,8 +4,6 @@ import { useEffect, useState } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { motionTokens } from '@/lib/motion-tokens';
 import { Container } from '@/components/ui/Container';
 import { GlassLinkButton } from '@/components/ui/GlassButton';
 import { navLinks, siteConfig } from '@content/site';
@@ -50,7 +48,7 @@ export function Navbar() {
             className="group flex items-center gap-2 text-sm font-medium tracking-tight"
             data-cursor="Home"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-line bg-bg-elevated font-mono text-[11px] text-text-primary">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[linear-gradient(135deg,#7c3aed,#2563eb)] font-mono text-[11px] font-semibold text-white">
               {siteConfig.initials}
             </span>
             <span className="hidden md:inline">{siteConfig.shortName}</span>
@@ -110,46 +108,37 @@ export function Navbar() {
         </nav>
       </Container>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.4, ease: motionTokens.easing.primary }}
-            className="md:hidden"
-          >
-            <Container size="lg" className="mt-2">
-              <div className="rounded-xl border border-line bg-bg-elevated p-4">
-                <ul className="flex flex-col gap-1">
-                  {navLinks.map((link) => (
-                    <li key={link.href}>
-                      <a
-                        href={link.href}
-                        onClick={() => setOpen(false)}
-                        className="block rounded-lg px-4 py-3 text-base text-text-secondary hover:bg-[color-mix(in_oklch,var(--text-primary)_6%,transparent)] hover:text-text-primary"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <GlassLinkButton
-                  as="a"
-                  href="#contact"
-                  variant="primary"
-                  size="md"
-                  className="mt-4 w-full"
-                  onClick={() => setOpen(false)}
-                >
-                  Hire me
-                </GlassLinkButton>
-              </div>
-            </Container>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <div id="mobile-menu" className="animate-fade-up md:hidden">
+          <Container size="lg" className="mt-2">
+            <div className="rounded-xl border border-line bg-bg-elevated p-4">
+              <ul className="flex flex-col gap-1">
+                {navLinks.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-4 py-3 text-base text-text-secondary hover:bg-[color-mix(in_oklch,var(--text-primary)_6%,transparent)] hover:text-text-primary"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <GlassLinkButton
+                as="a"
+                href="#contact"
+                variant="primary"
+                size="md"
+                className="mt-4 w-full"
+                onClick={() => setOpen(false)}
+              >
+                Hire me
+              </GlassLinkButton>
+            </div>
+          </Container>
+        </div>
+      )}
     </header>
   );
 }

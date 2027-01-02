@@ -7,8 +7,7 @@ import { Section, SectionHeading } from '@/components/ui/Section';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { Reveal } from '@/components/ui/Reveal';
 import { faqs } from '@content/faq';
-import { motion, AnimatePresence } from 'framer-motion';
-import { motionTokens } from '@/lib/motion-tokens';
+import { cn } from '@/lib/utils';
 
 export function FAQ() {
   const [active, setActive] = useState<number | null>(0);
@@ -48,35 +47,34 @@ export function FAQ() {
                       <span className="text-base font-medium text-text-primary md:text-lg">
                         {f.question}
                       </span>
-                      <motion.span
-                        animate={{ rotate: open ? 180 : 0 }}
-                        transition={{ duration: 0.3, ease: motionTokens.easing.primary }}
-                        className="inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-line"
+                      <span
+                        className={cn(
+                          'inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-line transition-transform duration-200',
+                          open && 'rotate-180',
+                        )}
                         aria-hidden
                       >
                         <ChevronDown size={14} />
-                      </motion.span>
+                      </span>
                     </button>
                   </h3>
-                  <AnimatePresence initial={false}>
-                    {open && (
-                      <motion.div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={headingId}
-                        key="content"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: motionTokens.easing.primary }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-5 pb-5 text-sm leading-relaxed text-text-secondary md:text-base">
-                          {f.answer}
-                        </div>
-                      </motion.div>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={headingId}
+                    className={cn(
+                      'grid transition-[grid-template-rows,opacity] duration-200 ease-primary',
+                      open
+                        ? 'opacity-100 [grid-template-rows:1fr]'
+                        : 'opacity-0 [grid-template-rows:0fr]',
                     )}
-                  </AnimatePresence>
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-5 pb-5 text-sm leading-relaxed text-text-secondary md:text-base">
+                        {f.answer}
+                      </div>
+                    </div>
+                  </div>
                 </GlassCard>
               </Reveal>
             );

@@ -23,6 +23,8 @@ const config: Config = {
         },
         accent: {
           1: 'var(--accent-1)',
+          2: 'var(--accent-2)',
+          3: 'var(--accent-3)',
         },
         text: {
           primary: 'var(--text-primary)',
@@ -79,9 +81,20 @@ const config: Config = {
           '0%': { opacity: '0', transform: 'translateY(12px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        'rotate-360': {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
+        float: 'float 6s ease-in-out infinite',
+        'float-slow': 'float 8s ease-in-out -3s infinite',
+        'spin-slow': 'rotate-360 28s linear infinite',
       },
     },
   },

@@ -6,6 +6,8 @@ import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { Badge } from '@/components/ui/Badge';
+import { ProjectCover } from '@/components/ui/ProjectCover';
+import Image from 'next/image';
 import { projects } from '@content/projects';
 import { siteConfig } from '@content/site';
 import { env } from '@/lib/env';
@@ -80,6 +82,16 @@ export default async function ProjectCaseStudy({
           <p className="mt-3 text-base text-text-secondary md:text-lg">{p.subtitle}</p>
         </header>
 
+        <ProjectCover
+          slug={p.slug}
+          title={p.title}
+          category={p.category}
+          year={p.year}
+          cover={p.cover}
+          large
+          className="mt-8"
+        />
+
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
           <GlassCard className="p-6 md:col-span-2" spotlight>
             <p className="mono-caption">Summary</p>
@@ -118,6 +130,30 @@ export default async function ProjectCaseStudy({
             )}
           </GlassCard>
         </div>
+
+        {p.screenshots && p.screenshots.length > 0 && (
+          <section aria-label={`${p.title} screenshots`} className="mt-10">
+            <p className="mono-caption">Screenshots</p>
+            <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {p.screenshots.map((shot) => (
+                <figure key={shot.src}>
+                  <div className="relative aspect-video overflow-hidden rounded-xl border border-line">
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  {shot.caption && (
+                    <figcaption className="mono-caption mt-2">{shot.caption}</figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
           <GlassCard className="p-7" spotlight>

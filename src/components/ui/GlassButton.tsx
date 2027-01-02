@@ -6,8 +6,8 @@ type Variant = 'primary' | 'secondary' | 'ghost';
 type Size = 'sm' | 'md' | 'lg';
 
 const variantClass: Record<Variant, string> = {
-  // Off-white fill with dark text — works in both themes via the inverse vars.
-  primary: 'bg-bg-inverse text-text-inverse',
+  primary:
+    'bg-[linear-gradient(135deg,#7c3aed,#4f46e5_55%,#2563eb)] text-white shadow-[0_10px_28px_-10px_rgba(124,58,237,0.65)]',
   secondary: 'border border-line bg-bg-elevated text-text-primary',
   ghost: 'text-text-primary hover:bg-[color-mix(in_oklch,var(--text-primary)_6%,transparent)]',
 };

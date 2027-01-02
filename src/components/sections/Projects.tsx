@@ -1,16 +1,15 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Filter } from 'lucide-react';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { Section, SectionHeading } from '@/components/ui/Section';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { Badge } from '@/components/ui/Badge';
+import { ProjectCover } from '@/components/ui/ProjectCover';
 import { projects, projectCategories } from '@content/projects';
 import type { ProjectCategory } from '@content/projects';
-import { motionTokens } from '@/lib/motion-tokens';
 import { cn } from '@/lib/utils';
 
 export function Projects() {
@@ -28,9 +27,7 @@ export function Projects() {
             <>
               A few things
               <br />
-              <span className="text-text-secondary">
-                I&apos;ve shipped.
-              </span>
+              <span className="text-text-secondary">I&apos;ve shipped.</span>
             </>
           }
           description="Filter by category. Case studies have detailed write-ups."
@@ -66,40 +63,24 @@ export function Projects() {
           })}
         </div>
 
-        <AnimatePresence mode="popLayout">
-          <motion.ul
-            key={filter}
-            className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.4, ease: motionTokens.easing.primary }}
-          >
-            {filtered.map((p, i) => (
-              <motion.li
-                key={p.slug}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.6,
-                  ease: motionTokens.easing.primary,
-                  delay: i * 0.06,
-                }}
-              >
-                <ProjectCard
-                  index={i}
-                  slug={p.slug}
-                  title={p.title}
-                  subtitle={p.subtitle}
-                  year={p.year}
-                  category={p.category}
-                  summary={p.summary}
-                  stack={p.stack}
-                />
-              </motion.li>
-            ))}
-          </motion.ul>
-        </AnimatePresence>
+        <ul key={filter} className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {filtered.map((p, i) => (
+            <li key={p.slug} className="animate-fade-up" style={{ animationDelay: `${i * 60}ms` }}>
+              <ProjectCard
+                index={i}
+                slug={p.slug}
+                title={p.title}
+                subtitle={p.subtitle}
+                year={p.year}
+                category={p.category}
+                summary={p.summary}
+                stack={p.stack}
+                links={p.links}
+                cover={p.cover}
+              />
+            </li>
+          ))}
+        </ul>
       </Container>
     </Section>
   );
@@ -114,6 +95,8 @@ function ProjectCard({
   category,
   summary,
   stack,
+  links,
+  cover,
 }: {
   index: number;
   slug: string;
@@ -123,6 +106,8 @@ function ProjectCard({
   category: ProjectCategory;
   summary: string;
   stack: string[];
+  links: { label: string; href: string }[];
+  cover?: string;
 }) {
   const offset = index % 3 === 1;
   return (
@@ -137,6 +122,9 @@ function ProjectCard({
       )}
       data-cursor="View"
     >
+      <Link href={`/projects/${slug}`} aria-label={`Read case study: ${title}`} className="mb-6 block">
+        <ProjectCover slug={slug} title={title} category={category} year={year} cover={cover} />
+      </Link>
       <div className="flex items-center justify-between">
         <Badge tone="accent">{category.replace('-', ' / ')}</Badge>
         <span className="mono-caption">{year}</span>
@@ -158,6 +146,22 @@ function ProjectCard({
         <Link href={`/projects/${slug}`} className="link-arrow text-sm text-text-primary">
           Read case study <ArrowUpRight size={14} />
         </Link>
+        {links.length > 0 && (
+          <span className="flex items-center gap-4">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="link-arrow text-xs text-text-secondary"
+                aria-label={`${title}: ${link.label}`}
+              >
+                {link.label} <ArrowUpRight size={12} />
+              </a>
+            ))}
+          </span>
+        )}
       </div>
     </GlassCard>
   );

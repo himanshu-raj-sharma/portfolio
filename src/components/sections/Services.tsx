@@ -9,6 +9,12 @@ import { services } from '@content/services';
 import { prefillContactType } from '@/lib/contact-prefill';
 import { scrollToSection } from '@/lib/utils';
 
+const TILE_GRADIENTS = [
+  'bg-[linear-gradient(135deg,#8b5cf6,#d946ef)]',
+  'bg-[linear-gradient(135deg,#2563eb,#06b6d4)]',
+  'bg-[linear-gradient(135deg,#f59e0b,#f43f5e)]',
+] as const;
+
 export function Services() {
   return (
     <Section id="services" density="tight">
@@ -37,8 +43,10 @@ export function Services() {
                   data-cursor="Open"
                 >
                   <div className="flex items-start justify-between">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-bg-elevated text-text-secondary">
-                      <Icon size={18} strokeWidth={1.5} />
+                    <span
+                      className={`inline-flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-lg shadow-black/25 ${TILE_GRADIENTS[i % TILE_GRADIENTS.length]}`}
+                    >
+                      <Icon size={20} strokeWidth={1.5} />
                     </span>
                   </div>
 

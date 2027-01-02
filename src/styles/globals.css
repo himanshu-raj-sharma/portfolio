@@ -3,48 +3,44 @@
 @tailwind utilities;
 
 /* ============================================================================
- * Design tokens — quiet engineering surfaces
- * - One near-grey ramp; depth from surface steps and hairlines, not blur,
- *   glow or shadow. One cobalt accent, used sparingly.
+ * Design tokens — modern aurora surfaces
+ * - Deep-navy dark theme and lavender-tinted light theme (never pure
+ *   black/white), tinted surfaces, violet/cyan/rose accent family.
  * - All visual tokens live here as CSS variables. Tailwind config reads
  *   these vars; do not duplicate values elsewhere.
  * - Each pair is dark-default; :root[data-theme='light'] overrides for light.
- *   The legacy --glass-* names are kept as plain-surface aliases so existing
- *   components keep working without a rename pass.
+ *   The legacy --glass-* names are kept so existing components keep working.
  * ========================================================================== */
 
 :root {
   /* Surfaces */
-  --bg-base: #0e0f11;
-  --bg-elevated: #17191d;
-  --bg-inverse: #ececec;
+  --bg-base: #080b16;
+  --bg-elevated: #121830;
+  --bg-inverse: #f4f2ff;
 
-  /* Raised surface (formerly glass): solid step + hairline, no blur/glow */
-  --glass-bg: #17191d;
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-highlight: transparent;
-  --glass-shadow: rgba(0, 0, 0, 0.25);
+  /* Raised surface: tinted step, violet hairline, soft colored shadow */
+  --glass-bg: #131a30;
+  --glass-border: rgba(167, 139, 250, 0.22);
+  --glass-highlight: rgba(255, 255, 255, 0.1);
+  --glass-shadow: rgba(124, 58, 237, 0.35);
   --glass-edge: transparent;
 
-  /* Accent — one cobalt, used sparingly */
-  --accent-1: #7aa5ff;
-  --accent-1-rgb: 122, 165, 255;
+  /* Accents — violet / cyan / rose */
+  --accent-1: #8b5cf6;
+  --accent-2: #22d3ee;
+  --accent-3: #fb7185;
+  --accent-1-rgb: 139, 92, 246;
+  --accent-2-rgb: 34, 211, 238;
 
   /* Text */
-  --text-primary: #ededed;
-  --text-secondary: #a8a9ad;
-  --text-muted: #9a9ba0;
-  --text-inverse: #171717;
+  --text-primary: #f1f0ff;
+  --text-secondary: #b9bce8;
+  --text-muted: #9aa0c7;
+  --text-inverse: #17122e;
 
   /* Lines & dividers */
-  --line: rgba(255, 255, 255, 0.08);
+  --line: rgba(167, 139, 250, 0.16);
 
-  /* Cursor spotlight (set per-frame from JS) */
-  --cursor-x: 50%;
-  --cursor-y: 50%;
-  --cursor-intensity: 0;
-
-  /* Backdrop blur — retired; surfaces are opaque now */
   --glass-blur: 0px;
 
   /* Fonts (set by next/font in layout) */
@@ -54,27 +50,28 @@
 }
 
 :root[data-theme='light'] {
-  --bg-base: #fafafa;
+  --bg-base: #f6f3ff;
   --bg-elevated: #ffffff;
-  --bg-inverse: #171717;
+  --bg-inverse: #1e1b4b;
 
   --glass-bg: #ffffff;
-  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass-border: rgba(109, 40, 217, 0.16);
   --glass-highlight: transparent;
-  --glass-shadow: rgba(0, 0, 0, 0.08);
+  --glass-shadow: rgba(124, 58, 237, 0.14);
   --glass-edge: transparent;
 
-  --accent-1: #2456c8;
-  --accent-1-rgb: 36, 86, 200;
+  --accent-1: #7c3aed;
+  --accent-2: #0e7490;
+  --accent-3: #e11d48;
+  --accent-1-rgb: 124, 58, 237;
+  --accent-2-rgb: 14, 116, 144;
 
-  --text-primary: #171717;
-  --text-secondary: #525252;
-  /* 0.78 alpha keeps small muted text above 4.5:1 on the light background
-     (0.62 measured 3.4:1 and failed WCAG AA). */
-  --text-muted: #666666;
-  --text-inverse: #fafafa;
+  --text-primary: #191430;
+  --text-secondary: #4b4763;
+  --text-muted: #5b5775;
+  --text-inverse: #ffffff;
 
-  --line: rgba(0, 0, 0, 0.1);
+  --line: rgba(109, 40, 217, 0.14);
 
   --glass-blur: 0px;
 }
@@ -108,25 +105,8 @@ html {
   scroll-behavior: smooth;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 ::selection {
-  background: color-mix(in oklch, var(--accent-1) 35%, transparent);
+  background: color-mix(in oklch, var(--accent-1) 55%, transparent);
   color: var(--text-primary);
 }
 
@@ -134,26 +114,6 @@ html.lenis body {
   outline: 2px solid var(--accent-1);
   outline-offset: 3px;
   border-radius: 4px;
-}
-
-/* Custom cursor ----------------------------------------------------------
-   The CustomCursor component draws its own dot + ring, so the native arrow
-   has to be hidden or the user sees two cursors at once. `cursor` inherits,
-   so hiding it on `html` covers every element; text fields keep the native
-   pointer because a hidden caret cursor is unusable.
-
-   Gated to fine pointers + motion-enabled users — the custom cursor does not
-   render on touch devices or under prefers-reduced-motion, so hiding the
-   native one there would leave no cursor at all. */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html {
-    cursor: none;
-  }
-  input,
-  textarea,
-  select {
-    cursor: auto;
-  }
 }
 
 /* Skip link */
@@ -171,7 +131,7 @@ html.lenis body {
   left: 0;
 }
 
-/* Background gradient + grain =============================================== */
+/* Aurora backdrop — static layered gradients, no animation cost ======== */
 
 .app-shell {
   position: relative;
@@ -180,14 +140,72 @@ html.lenis body {
   background: var(--bg-base);
 }
 
+.app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      900px 600px at 12% 8%,
+      color-mix(in oklch, var(--accent-1) 30%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      800px 560px at 88% 18%,
+      color-mix(in oklch, var(--accent-2) 22%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      760px 620px at 50% 96%,
+      color-mix(in oklch, var(--accent-3) 16%, transparent),
+      transparent 65%
+    ),
+    var(--bg-base);
+}
+
+:root[data-theme='light'] .app-shell::before {
+  background:
+    radial-gradient(
+      900px 600px at 12% 8%,
+      color-mix(in oklch, var(--accent-1) 16%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      800px 560px at 88% 18%,
+      color-mix(in oklch, var(--accent-2) 14%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      760px 620px at 50% 96%,
+      color-mix(in oklch, var(--accent-3) 12%, transparent),
+      transparent 65%
+    ),
+    var(--bg-base);
+}
+
+/* Gradient text for section-title second lines and display moments */
+h2.display span,
+.accent-gradient {
+  background-image: linear-gradient(92deg, var(--accent-1), var(--accent-2) 55%, var(--accent-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
 /* Raised-surface primitive (legacy .glass names kept) ====================== */
 
 .glass {
   position: relative;
-  background: var(--glass-bg);
+  background: color-mix(in oklch, var(--glass-bg) 72%, transparent);
   border: 1px solid var(--glass-border);
   border-radius: 0.75rem;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow:
+    0 10px 36px -16px var(--glass-shadow),
+    inset 0 1px 0 0 var(--glass-highlight);
 }
 
 .glass-elevated {
@@ -196,8 +214,9 @@ html.lenis body {
 
 .glass-interactive {
   transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 /* Hover lift is applied via a custom property rather than a plain transform
@@ -212,11 +231,13 @@ html.lenis body {
 
 .glass-interactive:hover {
   --glass-lift: 0px;
-  border-color: color-mix(in oklch, var(--text-primary) 22%, transparent);
+  border-color: color-mix(in oklch, var(--accent-1) 55%, transparent);
+  box-shadow:
+    0 18px 44px -16px var(--glass-shadow),
+    0 0 0 1px color-mix(in oklch, var(--accent-1) 18%, transparent);
 }
 
-/* Cursor spotlight retired — .spotlight is kept as a no-op hook so existing
-   markup (and CursorProvider's CSS vars) need no changes in this pass. */
+/* .spotlight kept as a no-op hook so existing markup needs no changes. */
 .spotlight {
   position: relative;
 }

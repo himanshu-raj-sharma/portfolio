@@ -3,6 +3,7 @@ import { Container } from '@/components/ui/Container';
 import { Section, SectionHeading } from '@/components/ui/Section';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { Badge } from '@/components/ui/Badge';
+import { ProjectCover } from '@/components/ui/ProjectCover';
 import { projects } from '@content/projects';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -36,6 +37,9 @@ export default function ProjectsIndexPage() {
           {projects.map((p) => (
             <li key={p.slug}>
               <GlassCard variant="interactive" spotlight className="h-full p-7">
+                <Link href={`/projects/${p.slug}`} aria-label={`Read case study: ${p.title}`} className="mb-6 block">
+                  <ProjectCover slug={p.slug} title={p.title} category={p.category} year={p.year} cover={p.cover} />
+                </Link>
                 <div className="flex items-center justify-between">
                   <Badge tone="accent">
                     {p.category.replace('-', ' / ')}

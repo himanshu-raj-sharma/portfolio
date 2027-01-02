@@ -37,7 +37,7 @@ export function Footer() {
               the display face ever changes. */}
           <div ref={mastheadRef} className="relative [container-type:inline-size]">
             <h2
-              className="display relative z-10 select-none text-center leading-[0.85] tracking-tightest text-[19cqw]"
+              className="display accent-gradient relative z-10 select-none text-center leading-[0.85] tracking-tightest text-[19cqw]"
               style={mastheadSize ? { fontSize: `${mastheadSize}px` } : undefined}
             >
               {footerNameLines.map((line, index) => (

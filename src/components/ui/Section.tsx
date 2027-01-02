@@ -72,7 +72,9 @@ export function SectionHeading({
       )}
     >
       <div className="flex flex-col">
-        <span className="mono-caption">{caption}</span>
+        <span className="mono-caption" style={{ color: 'var(--accent-2)' }}>
+          {caption}
+        </span>
         <h2 id={titleId} className="display text-section-title text-text-primary">
           {title}
         </h2>

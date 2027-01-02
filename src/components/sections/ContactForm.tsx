@@ -3,8 +3,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { motion, AnimatePresence } from 'framer-motion';
-import { motionTokens } from '@/lib/motion-tokens';
 import { Check, Loader2, AlertCircle, Github, Linkedin, Mail, Calendar } from 'lucide-react';
 import {
   createContactSchemaWithHoneypot,
@@ -18,10 +16,7 @@ import {
 import { GlassCard } from '@/components/ui/GlassCard';
 import { GlassButton, GlassLinkButton } from '@/components/ui/GlassButton';
 import { siteConfig } from '@content/site';
-import {
-  CONTACT_PREFILL_EVENT,
-  type ContactPrefillDetail,
-} from '@/lib/contact-prefill';
+import { CONTACT_PREFILL_EVENT, type ContactPrefillDetail } from '@/lib/contact-prefill';
 import { cn } from '@/lib/utils';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
@@ -121,226 +116,194 @@ export function ContactForm() {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       <div className="lg:col-span-7">
         <GlassCard variant="elevated" spotlight className="p-7 md:p-10">
-          <AnimatePresence mode="wait">
-            {status === 'success' ? (
-              <motion.div
-                key="success"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.5, ease: motionTokens.easing.primary }}
-                className="flex flex-col items-center justify-center py-12 text-center"
+          {status === 'success' ? (
+            <div
+              key="success"
+              className="flex animate-fade-up flex-col items-center justify-center py-12 text-center"
+            >
+              <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[linear-gradient(135deg,#7c3aed,#2563eb)] shadow-[0_12px_32px_-10px_rgba(124,58,237,0.7)]">
+                <Check size={26} className="text-white" strokeWidth={2.4} />
+              </span>
+              <h3 className="display-sm mt-5 text-2xl text-text-primary">Got it — thank you.</h3>
+              <p className="mt-3 max-w-md text-text-secondary">
+                I read every message myself and reply within 24 hours. If it&apos;s urgent, ping me
+                on LinkedIn.
+              </p>
+              <button
+                type="button"
+                onClick={() => setStatus('idle')}
+                className="mt-7 text-sm text-text-muted underline-offset-4 hover:underline"
               >
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: 'spring', stiffness: 220, damping: 16 }}
-                  className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-bg-inverse"
-                >
-                  <Check size={26} className="text-text-inverse" strokeWidth={2.4} />
-                </motion.span>
-                <h3 className="display-sm mt-5 text-2xl text-text-primary">Got it — thank you.</h3>
-                <p className="mt-3 max-w-md text-text-secondary">
-                  I read every message myself and reply within 24 hours. If it&apos;s urgent,
-                  ping me on LinkedIn.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setStatus('idle')}
-                  className="mt-7 text-sm text-text-muted underline-offset-4 hover:underline"
-                >
-                  Send another
-                </button>
-              </motion.div>
-            ) : (
-              <motion.form
-                key="form"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onSubmit={(e: FormEvent<HTMLFormElement>) => void handleSubmit(onSubmit)(e)}
-                noValidate
-                className="grid grid-cols-1 gap-5 md:grid-cols-2"
-              >
-                <Field
+                Send another
+              </button>
+            </div>
+          ) : (
+            <form
+              key="form"
+              onSubmit={(e: FormEvent<HTMLFormElement>) => void handleSubmit(onSubmit)(e)}
+              noValidate
+              className="grid grid-cols-1 gap-5 md:grid-cols-2"
+            >
+              <Field id="name" label="Your name" error={errors.name?.message} full>
+                <input
                   id="name"
-                  label="Your name"
-                  error={errors.name?.message}
-                  full
-                >
-                  <input
-                    id="name"
-                    type="text"
-                    autoComplete="name"
-                    placeholder="Ada Lovelace"
-                    {...register('name')}
-                    className={inputClass(!!errors.name)}
-                  />
-                </Field>
-                <Field
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Ada Lovelace"
+                  {...register('name')}
+                  className={inputClass(!!errors.name)}
+                />
+              </Field>
+              <Field id="email" label="Email" error={errors.email?.message} full>
+                <input
                   id="email"
-                  label="Email"
-                  error={errors.email?.message}
-                  full
-                >
-                  <input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@company.com"
-                    {...register('email')}
-                    className={inputClass(!!errors.email)}
-                  />
-                </Field>
-                <Field
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@company.com"
+                  {...register('email')}
+                  className={inputClass(!!errors.email)}
+                />
+              </Field>
+              <Field id="company" label="Company (optional)" error={errors.company?.message}>
+                <input
                   id="company"
-                  label="Company (optional)"
-                  error={errors.company?.message}
+                  type="text"
+                  autoComplete="organization"
+                  placeholder="Acme Inc."
+                  {...register('company')}
+                  className={inputClass(!!errors.company)}
+                />
+              </Field>
+
+              <Field id="projectType" label="Project type" error={errors.projectType?.message}>
+                <select
+                  id="projectType"
+                  {...register('projectType')}
+                  className={inputClass(!!errors.projectType)}
                 >
-                  <input
-                    id="company"
-                    type="text"
-                    autoComplete="organization"
-                    placeholder="Acme Inc."
-                    {...register('company')}
-                    className={inputClass(!!errors.company)}
-                  />
-                </Field>
-
-                <Field id="projectType" label="Project type" error={errors.projectType?.message}>
-                  <select
-                    id="projectType"
-                    {...register('projectType')}
-                    className={inputClass(!!errors.projectType)}
-                  >
-                    {(Object.keys(projectTypeLabels) as (keyof typeof projectTypeLabels)[]).map(
-                      (k) => (
-                        <option key={k} value={k}>
-                          {projectTypeLabels[k]}
-                        </option>
-                      ),
-                    )}
-                  </select>
-                </Field>
-
-                <Field id="budget" label="Budget" error={errors.budget?.message}>
-                  <select
-                    id="budget"
-                    {...register('budget')}
-                    className={inputClass(!!errors.budget)}
-                  >
-                    {(Object.keys(budgetLabels) as (keyof typeof budgetLabels)[]).map((k) => (
+                  {(Object.keys(projectTypeLabels) as (keyof typeof projectTypeLabels)[]).map(
+                    (k) => (
                       <option key={k} value={k}>
-                        {budgetLabels[k]}
+                        {projectTypeLabels[k]}
                       </option>
-                    ))}
-                  </select>
-                </Field>
+                    ),
+                  )}
+                </select>
+              </Field>
 
-                <Field id="timeline" label="Timeline" error={errors.timeline?.message}>
-                  <select
-                    id="timeline"
-                    {...register('timeline')}
-                    className={inputClass(!!errors.timeline)}
-                  >
-                    {(Object.keys(timelineLabels) as (keyof typeof timelineLabels)[]).map((k) => (
-                      <option key={k} value={k}>
-                        {timelineLabels[k]}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
+              <Field id="budget" label="Budget" error={errors.budget?.message}>
+                <select id="budget" {...register('budget')} className={inputClass(!!errors.budget)}>
+                  {(Object.keys(budgetLabels) as (keyof typeof budgetLabels)[]).map((k) => (
+                    <option key={k} value={k}>
+                      {budgetLabels[k]}
+                    </option>
+                  ))}
+                </select>
+              </Field>
 
-                <Field
+              <Field id="timeline" label="Timeline" error={errors.timeline?.message}>
+                <select
+                  id="timeline"
+                  {...register('timeline')}
+                  className={inputClass(!!errors.timeline)}
+                >
+                  {(Object.keys(timelineLabels) as (keyof typeof timelineLabels)[]).map((k) => (
+                    <option key={k} value={k}>
+                      {timelineLabels[k]}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+
+              <Field
+                id="message"
+                label="Tell me about the project"
+                error={errors.message?.message}
+                full
+              >
+                <textarea
                   id="message"
-                  label="Tell me about the project"
-                  error={errors.message?.message}
-                  full
-                >
-                  <textarea
-                    id="message"
-                    rows={5}
-                    placeholder="What are you building? Any constraints, deadlines, or links to share?"
-                    {...register('message')}
-                    className={cn(inputClass(!!errors.message), 'min-h-[140px] resize-y')}
+                  rows={5}
+                  placeholder="What are you building? Any constraints, deadlines, or links to share?"
+                  {...register('message')}
+                  className={cn(inputClass(!!errors.message), 'min-h-[140px] resize-y')}
+                />
+                <p className="mt-1 flex justify-between text-[11px] text-text-muted">
+                  <span>{watch('message')?.length ?? 0} / 4000</span>
+                  <span>Plain text only</span>
+                </p>
+              </Field>
+
+              {/* Honeypot — hidden from humans, bots fill it */}
+              {mounted && (
+                <div className="visually-hidden" aria-hidden>
+                  <label htmlFor={honeypotFieldName}>Website</label>
+                  <input
+                    id={honeypotFieldName}
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    {...(register(honeypotFieldName) as ReturnType<typeof register>)}
                   />
-                  <p className="mt-1 flex justify-between text-[11px] text-text-muted">
-                    <span>{watch('message')?.length ?? 0} / 4000</span>
-                    <span>Plain text only</span>
-                  </p>
-                </Field>
-
-                {/* Honeypot — hidden from humans, bots fill it */}
-                {mounted && (
-                  <div className="visually-hidden" aria-hidden>
-                    <label htmlFor={honeypotFieldName}>Website</label>
-                    <input
-                      id={honeypotFieldName}
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      {...(register(honeypotFieldName) as ReturnType<typeof register>)}
-                    />
-                  </div>
-                )}
-
-                <div className="md:col-span-2 flex flex-col items-start gap-4 pt-2 md:flex-row md:items-center md:justify-between">
-                  <p className="text-xs text-text-muted">
-                    By submitting you agree to be contacted about your inquiry. No newsletters, ever.
-                  </p>
-                  <div className="flex w-full flex-col gap-3 sm:flex-row md:w-auto">
-                    {siteConfig.bookingUrl && (
-                      <GlassLinkButton
-                        as="a"
-                        href={siteConfig.bookingUrl}
-                        variant="secondary"
-                        size="lg"
-                        className="w-full md:w-auto"
-                      >
-                        <Calendar size={16} /> Book a call
-                      </GlassLinkButton>
-                    )}
-                    <GlassButton
-                      type="submit"
-                      size="lg"
-                      variant="primary"
-                      disabled={status === 'submitting'}
-                      className="w-full md:w-auto"
-                      data-cursor="Send"
-                    >
-                      {status === 'submitting' ? (
-                        <>
-                          <Loader2 size={16} className="animate-spin" /> Sending…
-                        </>
-                      ) : (
-                        <>Send inquiry</>
-                      )}
-                    </GlassButton>
-                  </div>
                 </div>
+              )}
 
-                {status === 'error' && (
-                  <div
-                    role="alert"
-                    aria-live="assertive"
-                    className="md:col-span-2 mt-2 flex items-start gap-2 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300"
+              <div className="flex flex-col items-start gap-4 pt-2 md:col-span-2 md:flex-row md:items-center md:justify-between">
+                <p className="text-xs text-text-muted">
+                  By submitting you agree to be contacted about your inquiry. No newsletters, ever.
+                </p>
+                <div className="flex w-full flex-col gap-3 sm:flex-row md:w-auto">
+                  {siteConfig.bookingUrl && (
+                    <GlassLinkButton
+                      as="a"
+                      href={siteConfig.bookingUrl}
+                      variant="secondary"
+                      size="lg"
+                      className="w-full md:w-auto"
+                    >
+                      <Calendar size={16} /> Book a call
+                    </GlassLinkButton>
+                  )}
+                  <GlassButton
+                    type="submit"
+                    size="lg"
+                    variant="primary"
+                    disabled={status === 'submitting'}
+                    className="w-full md:w-auto"
+                    data-cursor="Send"
                   >
-                    <AlertCircle size={16} className="mt-0.5" />
-                    <span>
-                      {errorMessage ?? 'Could not send. Please try again.'}{' '}
-                      <a
-                        href={`mailto:${siteConfig.email}`}
-                        className="underline underline-offset-4 hover:text-red-200"
-                      >
-                        Email me directly
-                      </a>{' '}
-                      instead.
-                    </span>
-                  </div>
-                )}
-              </motion.form>
-            )}
-          </AnimatePresence>
+                    {status === 'submitting' ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" /> Sending…
+                      </>
+                    ) : (
+                      <>Send inquiry</>
+                    )}
+                  </GlassButton>
+                </div>
+              </div>
+
+              {status === 'error' && (
+                <div
+                  role="alert"
+                  aria-live="assertive"
+                  className="mt-2 flex items-start gap-2 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300 md:col-span-2"
+                >
+                  <AlertCircle size={16} className="mt-0.5" />
+                  <span>
+                    {errorMessage ?? 'Could not send. Please try again.'}{' '}
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="underline underline-offset-4 hover:text-red-200"
+                    >
+                      Email me directly
+                    </a>{' '}
+                    instead.
+                  </span>
+                </div>
+              )}
+            </form>
+          )}
         </GlassCard>
       </div>
 
@@ -401,7 +364,8 @@ export function ContactForm() {
           <p className="mono-caption">Promise</p>
           <p className="mt-2 text-sm leading-relaxed text-text-secondary">
             Every inquiry gets a personal reply within{' '}
-            <span className="text-text-primary">24 hours</span>. If I&apos;m away I&apos;ll tell you when I&apos;ll be back.
+            <span className="text-text-primary">24 hours</span>. If I&apos;m away I&apos;ll tell you
+            when I&apos;ll be back.
           </p>
         </GlassCard>
       </aside>
